@@ -2,23 +2,70 @@
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Aakash Gupta — applied AI engineer
-   An editorial, print-derived design system. One warm paper, one ink, and a
-   single red that has to earn its place on the page.
+   One layout, two themes. Dossier is the default: cobalt, snow, acid lime.
+   Specimen is the alternate: forest, beige, electric purple. The content and
+   component tree do not change, only the tokens below.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  --color-paper: #f5f2eb;
-  --color-paper-deep: #ece7dc;
-  --color-ink: #141414;
-  --color-signal: #d93b2b;
-  --color-cool: #8a8781;
-  --color-rule: #d8d3c8;
+  /* Dossier: 60% snow, 30% cobalt, 10% acid lime. */
+  --color-paper: #f6f7f3;
+  --color-paper-deep: #ecefe8;
+  --color-ink: #10213b;
+  --color-brand: #173b93;
+  --color-signal: #3d5c00;
+  --color-accent: #c8ff2f;
+  --color-on-accent: #132100;
+  --color-cool: #57697a;
+  --color-rule: #cbd5d1;
+  --color-plate: #fdfefb;
+  --color-plate-soft: #eef1e9;
+  --color-plate-line: #9aa8a4;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: var(--font-source-serif), ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-opslag: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+:root {
+  color-scheme: light;
+  --display-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 900;
+  --display-transform: uppercase;
+  --display-tracking: -0.03em;
+  --display-leading: 0.86;
+  --tag-radius: 0px;
+  --card-radius: 0px;
+}
+
+/*
+ * Specimen: 60% beige, 30% forest, 10% electric purple.
+ * The grayscale tokens are repointed, not duplicated: every component that
+ * already speaks in paper/ink/accent inherits the second theme for free.
+ */
+:root[data-theme="specimen"] {
+  --color-paper: #efe7d5;
+  --color-paper-deep: #e5dbc4;
+  --color-ink: #1c3a2c;
+  --color-brand: #1c3a2c;
+  --color-signal: #5b21b6;
+  --color-accent: #7c3aed;
+  --color-on-accent: #ffffff;
+  --color-cool: #5b6b58;
+  --color-rule: #bdc9b3;
+  --color-plate: #fbf5e6;
+  --color-plate-soft: #f1e7d1;
+  --color-plate-line: #a6b29f;
+
+  --display-family: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
+  --display-weight: 400;
+  --display-transform: none;
+  --display-tracking: -0.015em;
+  --display-leading: 0.94;
+  --tag-radius: 999px;
+  --card-radius: 0.45rem;
 }
 
 @layer base {
@@ -36,6 +83,14 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Specimen sits on graph paper; Dossier is a clean stock. */
+  :root[data-theme="specimen"] body {
+    background-image:
+      linear-gradient(to right, rgba(28, 58, 44, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 58, 44, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 
   ::selection {
@@ -68,11 +123,99 @@
 
   /* Editorial headings: tight, heavy, set to a fixed leading. */
   .display {
-    font-family: var(--font-sans);
-    font-weight: 900;
+    font-family: var(--display-family);
+    font-weight: var(--display-weight);
+    text-transform: var(--display-transform);
+    line-height: var(--display-leading);
+    letter-spacing: var(--display-tracking);
+  }
+
+  /* Section headings stay uppercase in both themes; the face does the work. */
+  .section-title {
+    font-family: var(--display-family);
+    font-weight: var(--display-weight);
     text-transform: uppercase;
-    line-height: 0.86;
-    letter-spacing: -0.03em;
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+  }
+
+  /* The one loud mark: lime in Dossier, a violet capsule in Specimen. */
+  .accent-tag {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-radius: var(--tag-radius);
+    padding: 0.34rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .metric-card {
+    border: 1px solid var(--color-ink);
+    border-radius: var(--card-radius);
+    background: var(--color-plate);
+    padding: 1.25rem;
+  }
+
+  .section-head {
+    border-bottom: 1px solid var(--color-brand);
+    padding-bottom: 0.75rem;
+  }
+
+  :root[data-theme="specimen"] .section-head {
+    border-bottom: 3px double var(--color-brand);
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  .hero-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .hero-title-row .accent-tag {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Specimen centres the title block; the reading sections stay left-aligned. */
+  :root[data-theme="specimen"] .hero-head {
+    text-align: center;
+  }
+
+  :root[data-theme="specimen"] .hero-contact,
+  :root[data-theme="specimen"] .hero-meta {
+    justify-content: center;
+  }
+
+  :root[data-theme="specimen"] .hero-title-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  :root[data-theme="specimen"] .hero-title-row .accent-tag {
+    margin-bottom: 0;
+  }
+
+  :root[data-theme="specimen"] .hero-head .hero-sub {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  :root[data-theme="specimen"] .metric-card {
+    text-align: center;
   }
 
   .rule-link {
@@ -118,6 +261,18 @@
 
   .animate-sheet {
     animation: sheet-up 260ms var(--ease-opslag) both;
+  }
+
+  .theme-only-specimen {
+    display: none;
+  }
+
+  :root[data-theme="specimen"] .theme-only-specimen {
+    display: inline;
+  }
+
+  :root[data-theme="specimen"] .theme-only-dossier {
+    display: none;
   }
 }
 

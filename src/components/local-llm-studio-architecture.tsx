@@ -57,19 +57,19 @@ export function LocalLlmStudioArchitecture({
            edges, the drawing keeps 32px of air at each end. */
         .lsa-arch-pad { width: 1304px; padding: 0 32px; }
         .lsa-arch-pad.is-compact { width: 100%; padding: 0; }
-        .lsa-arch .layer { fill: #faf8f3; stroke: var(--color-ink); stroke-width: 1.5; }
-        .lsa-arch .sub   { fill: #f0ece3; stroke: #9c968a; stroke-width: 1; }
-        .lsa-arch .flow  { fill: #faf8f3; stroke: var(--color-ink); stroke-width: 1.25; }
-        .lsa-arch .flowq { fill: #f0ece3; stroke: #9c968a; stroke-width: 1; }
-        .lsa-arch .flowr { fill: #faf8f3; stroke: var(--color-signal); stroke-width: 1.25; }
+        .lsa-arch .layer { fill: var(--color-plate); stroke: var(--color-ink); stroke-width: 1.5; }
+        .lsa-arch .sub   { fill: var(--color-plate-soft); stroke: var(--color-plate-line); stroke-width: 1; }
+        .lsa-arch .flow  { fill: var(--color-plate); stroke: var(--color-ink); stroke-width: 1.25; }
+        .lsa-arch .flowq { fill: var(--color-plate-soft); stroke: var(--color-plate-line); stroke-width: 1; }
+        .lsa-arch .flowr { fill: var(--color-plate); stroke: var(--color-signal); stroke-width: 1.25; }
         .lsa-arch .ll  { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; fill: var(--color-ink); }
         .lsa-arch .lls { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; fill: var(--color-cool); }
         .lsa-arch .st  { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; fill: var(--color-ink); }
         .lsa-arch .str { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; fill: var(--color-signal); }
-        .lsa-arch .ss  { font-family: var(--font-mono); font-size: 9.5px; fill: #6a6862; }
+        .lsa-arch .ss  { font-family: var(--font-mono); font-size: 9.5px; fill: var(--color-cool); }
         .lsa-arch .ssr { font-family: var(--font-mono); font-size: 9.5px; fill: var(--color-signal); }
-        .lsa-arch .pill { fill: var(--color-paper); stroke: #b9b3a6; stroke-width: 1; }
-        .lsa-arch .pt  { font-family: var(--font-mono); font-size: 9.5px; fill: #3a3835; }
+        .lsa-arch .pill { fill: var(--color-paper); stroke: var(--color-plate-line); stroke-width: 1; }
+        .lsa-arch .pt  { font-family: var(--font-mono); font-size: 9.5px; fill: var(--color-ink); }
         .lsa-arch .ln  { stroke: var(--color-ink); stroke-width: 1.5; fill: none; marker-end: url(#lsa-ar); }
         .lsa-arch .lnr { stroke: var(--color-signal); stroke-width: 1.5; fill: none; marker-end: url(#lsa-arr); }
         .lsa-arch .lne { stroke: var(--color-cool); stroke-width: 1; fill: none; stroke-dasharray: 4 3; marker-end: url(#lsa-arc); }

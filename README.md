@@ -1,7 +1,8 @@
 # Aakash Gupta — portfolio
 
-An applied-AI portfolio, built as an editorial index rather than a landing page. Work is
+An applied-AI portfolio, built as an engineering dossier rather than a landing page. Work is
 numbered like issues of a publication: a register you can scan, and a spread you can read.
+The same content renders in two switchable themes, Dossier and Specimen.
 
 ```bash
 npm install
@@ -58,16 +59,28 @@ repository file listing rather than the portfolio — only `out/` should ever be
 There is no `CNAME` file. Adding a custom domain means adding it to `public/` and updating
 `metadataBase` in `src/app/layout.tsx`.
 
-## Why it looks like this
+## The two themes
 
-The design language is print-derived: one warm paper (`#F5F2EB`), one ink (`#141414`), and a
-single red (`#D93B2B`) that is only ever used for the one thing that matters on a given
-surface: a hovered index number, an interrupted voice turn, a full stop. Type is Archivo for
-display, Source Serif 4 for reading, IBM Plex Mono for metadata. Structure is carried by
-hairline rules and a 12-column grid instead of cards, shadows and rounded corners.
+The site is one layout with two token sets, switched from the visible control in the masthead.
+The choice is stored in `localStorage` as `portfolio-theme`; an inline script in
+`src/app/layout.tsx` sets `data-theme` before first paint so a reload in Specimen does not
+flash Dossier.
 
-It is a deliberate borrowing of the **editorial register**: numbered entries, context /
-approach / outcome, a colophon on every project — not of anyone's copy, content, or code.
+- **Dossier** (default): 60% snow `#F6F7F3`, 30% cobalt `#173B93` / ink `#10213B`, 10% acid
+  lime `#C8FF2F`. Archivo display, Source Serif 4 reading, IBM Plex Mono metadata. Flat rules,
+  square corners.
+- **Specimen**: 60% beige `#EFE7D5`, 30% forest `#1C3A2C`, 10% electric purple `#7C3AED`.
+  Instrument Serif display, graph-paper grid, centred hero, rounded tags and cards, double
+  rules.
+
+Tokens live in `src/app/globals.css`; the switch is `src/components/theme-toggle.tsx`. The
+plates read the same tokens (`--color-plate*`, `--color-ink`, `--color-signal`), so a theme
+change re-colours all three diagrams without touching their geometry.
+
+The register is still print-derived: numbered entries, context / approach / outcome, a
+colophon on every project, hairline rules and a 12-column grid. The accent is only ever used
+for the one thing that matters on a given surface: a hovered index number, an interrupted
+voice turn, a full stop.
 
 ## Where the content lives
 
@@ -106,7 +119,8 @@ real system components and real data paths, not fabricated screenshots.
   Facts come from `local_llm_studio/studio`: the real modules, the six tool names and the
   defaults in `studio_server.py` and `agent.py`.
 - **VoiceFlow** is `voiceflow-architecture.tsx`: the call path from the caller's phone through
-  Twilio Media Streams into the four pipeline stages, with the barge-in path in red. The project
+  Twilio Media Streams into the four pipeline stages, with the barge-in path in the accent
+  colour. The project
   ships its own `architecture.html`, but that file is a dark zinc-and-indigo Tailwind page that
   fights this site's paper register, so the system was redrawn here rather than copied. Facts
   come from that file and the repo README.
@@ -129,11 +143,12 @@ at each edge on desktop, which is the sheet border, and 0 on mobile.
 ```
 src/
 ├── app/
-│   ├── layout.tsx        fonts, metadata, JSON-LD
+│   ├── layout.tsx        fonts, metadata, JSON-LD, pre-paint theme script
 │   ├── page.tsx          all sections, in order
-│   └── globals.css       design tokens, .meta, .display, press grain, sheet keyframes
+│   └── globals.css       the two theme token sets, .display, press grain, sheet keyframes
 ├── components/
 │   ├── masthead.tsx      sticky nav + IST clock
+│   ├── theme-toggle.tsx  visible Dossier / Specimen switch
 │   ├── work-index.tsx    the register and the bottom sheet
 │   ├── video-embed.tsx   click-to-play demo, loaded on demand
 │   ├── plates.tsx        three schematic diagrams

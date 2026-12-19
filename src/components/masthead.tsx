@@ -1,8 +1,9 @@
 import { profile } from "@/content/work";
 import { IstClock } from "./ist-clock";
+import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
-  { label: "Work", href: "#top" },
+  { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
   { label: "Capabilities", href: "#skills" },
   { label: "Resume", href: "#resume" },
@@ -12,7 +13,7 @@ const sections = [
 export function Masthead() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink bg-paper">
-      <div className="flex h-11 items-center gap-5 px-4 md:px-8">
+      <div className="mx-auto flex min-h-11 w-full max-w-[1600px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1 md:px-8">
         <a
           href="#top"
           className="shrink-0 text-[15px] font-extrabold uppercase leading-none tracking-tight"
@@ -42,7 +43,10 @@ export function Masthead() {
           </a>
         </nav>
 
-        <div className="ml-auto hidden items-center gap-3 xl:flex">
+        <span className="meta hidden lg:inline">Theme</span>
+        <ThemeToggle />
+
+        <div className="hidden items-center gap-3 xl:flex">
           <a
             href={profile.codewalk}
             target="_blank"

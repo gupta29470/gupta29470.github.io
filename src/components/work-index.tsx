@@ -57,7 +57,7 @@ function IndexRow({
             attached to the project name: beside it on a wide screen, and under
             it on a phone, which is where a thumb expects a call to action. */}
         <span className="flex min-w-0 flex-col items-start gap-y-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
-          <span className="font-sans text-[25px] font-black uppercase leading-[0.9] tracking-[-0.02em] transition-transform duration-500 ease-opslag group-hover:translate-x-1 sm:text-[30px] lg:text-[46px] lg:group-hover:translate-x-3">
+          <span className="display text-brand text-[25px] transition-transform duration-500 ease-opslag group-hover:translate-x-1 sm:text-[30px] lg:text-[46px] lg:group-hover:translate-x-3">
             {item.title}
           </span>
 
@@ -261,7 +261,9 @@ function WorkSheet({
             <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="meta mb-3">{item.kind}</p>
-                <h3 className="display text-[13vw] md:text-[4.2rem]">{item.title}</h3>
+                <h3 className="display text-brand text-[13vw] md:text-[4.2rem]">
+                  {item.title}
+                </h3>
                 <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2">
                   {item.focus.map((tag) => (
                     <li

@@ -15,6 +15,7 @@ export const profile = {
   name: "Aakash Gupta",
   role: "Applied AI Engineer",
   tagline: "Five years in production engineering, now building applied AI.",
+  subtitle: "Systems, RAG, local inference & production engineering.",
   email: "aa.1998.gupta@gmail.com",
   github: "https://github.com/gupta29470",
   linkedin: "https://www.linkedin.com/in/aakash98gupta/",
@@ -31,6 +32,37 @@ export const facts: { label: string; value: string }[] = [
   { label: "Now", value: "Applied AI: LLM agents, RAG, local inference" },
   { label: "Looking for", value: "AI engineering roles" },
   { label: "Based in", value: "India" },
+];
+
+/**
+ * The four numbers the site leads with. Each one is a resume claim with its
+ * qualifier, so the large figure never stands without the thing it measured.
+ */
+export const proofPoints: { value: string; label: string; detail: string }[] = [
+  {
+    value: "94.6%",
+    label: "Eval accuracy",
+    detail:
+      "Store-agent accuracy (35/37) on a 40-prompt fresh-chat benchmark, against 83.8% for the tool-enabled Base control.",
+  },
+  {
+    value: "131 ms",
+    label: "PLP load time",
+    detail:
+      "Product-list first load, down from 6 to 9 s, on a retail app with 3.74M active users.",
+  },
+  {
+    value: "8.5 GB",
+    label: "Local inference",
+    detail:
+      "Both model variants resident: a 4-bit Gemma 4 E4B and its rank-8 QLoRA adapter.",
+  },
+  {
+    value: "18 / 18",
+    label: "Grounded QA",
+    detail:
+      "Evaluated FastAPI RAG holdout queries correct, at a 15.5 s median response time.",
+  },
 ];
 
 export type PlateName = "codewalk" | "local-llm-studio" | "voice-flow";

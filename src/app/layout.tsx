@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Instrument_Serif, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -21,6 +21,13 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -72,9 +79,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f2eb",
+  themeColor: "#f6f7f3",
   colorScheme: "light",
 };
+
+// Read the stored theme before first paint. If this runs after paint, Specimen
+// visitors see a frame of Dossier first.
+const themeInit = `(function(){try{var t=localStorage.getItem("portfolio-theme");if(t==="specimen"||t==="dossier"){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -101,8 +112,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${sourceSerif.variable} ${plexMono.variable}`}
+      data-theme="dossier"
+      suppressHydrationWarning
+      className={`${archivo.variable} ${sourceSerif.variable} ${plexMono.variable} ${instrumentSerif.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <body className="grain min-h-screen">
         <script
           type="application/ld+json"

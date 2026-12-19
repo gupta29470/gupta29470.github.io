@@ -27,23 +27,23 @@ export function CodewalkArchitecture({
            while the content still breathes at both ends of the scroll. */
         .cw-arch-pad { width: 1304px; padding: 0 32px; }
         .cw-arch-pad.is-compact { width: 100%; padding: 0; }
-        .cw-arch .layer { fill: #faf8f3; stroke: var(--color-ink); stroke-width: 1.5; }
-        .cw-arch .sub   { fill: #f0ece3; stroke: #9c968a; stroke-width: 1; }
-        .cw-arch .flow  { fill: #faf8f3; stroke: var(--color-ink); stroke-width: 1.25; }
-        .cw-arch .flowq { fill: #f0ece3; stroke: #9c968a; stroke-width: 1; }
-        .cw-arch .flowr { fill: #faf8f3; stroke: var(--color-signal); stroke-width: 1.25; }
+        .cw-arch .layer { fill: var(--color-plate); stroke: var(--color-ink); stroke-width: 1.5; }
+        .cw-arch .sub   { fill: var(--color-plate-soft); stroke: var(--color-plate-line); stroke-width: 1; }
+        .cw-arch .flow  { fill: var(--color-plate); stroke: var(--color-ink); stroke-width: 1.25; }
+        .cw-arch .flowq { fill: var(--color-plate-soft); stroke: var(--color-plate-line); stroke-width: 1; }
+        .cw-arch .flowr { fill: var(--color-plate); stroke: var(--color-signal); stroke-width: 1.25; }
         .cw-arch .ext   { fill: var(--color-paper); stroke: var(--color-cool); stroke-width: 1; stroke-dasharray: 4 3; }
         .cw-arch .ll  { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; fill: var(--color-ink); }
         .cw-arch .lls { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; fill: var(--color-cool); }
         .cw-arch .st  { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; fill: var(--color-ink); }
-        .cw-arch .stq { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; fill: #3a3835; }
+        .cw-arch .stq { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; fill: var(--color-ink); }
         .cw-arch .str { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; fill: var(--color-signal); }
-        .cw-arch .ss  { font-family: var(--font-mono); font-size: 9.5px; fill: #6a6862; }
+        .cw-arch .ss  { font-family: var(--font-mono); font-size: 9.5px; fill: var(--color-cool); }
         .cw-arch .ssr { font-family: var(--font-mono); font-size: 9.5px; fill: var(--color-signal); }
-        .cw-arch .pill { fill: var(--color-paper); stroke: #b9b3a6; stroke-width: 1; }
-        .cw-arch .pt  { font-family: var(--font-mono); font-size: 9.5px; fill: #3a3835; }
-        .cw-arch .et  { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; fill: #4a4844; }
-        .cw-arch .es  { font-family: var(--font-mono); font-size: 9px; fill: #7d7a74; }
+        .cw-arch .pill { fill: var(--color-paper); stroke: var(--color-plate-line); stroke-width: 1; }
+        .cw-arch .pt  { font-family: var(--font-mono); font-size: 9.5px; fill: var(--color-ink); }
+        .cw-arch .et  { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; fill: var(--color-ink); }
+        .cw-arch .es  { font-family: var(--font-mono); font-size: 9px; fill: var(--color-cool); }
         .cw-arch .ln  { stroke: var(--color-ink); stroke-width: 1.5; fill: none; marker-end: url(#cw-ar); }
         .cw-arch .lnr { stroke: var(--color-signal); stroke-width: 1.5; fill: none; marker-end: url(#cw-arr); }
         .cw-arch .lne { stroke: var(--color-cool); stroke-width: 1; fill: none; stroke-dasharray: 4 3; marker-end: url(#cw-arc); }
