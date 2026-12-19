@@ -1,7 +1,7 @@
 import { capacities } from "@/content/work";
 
 /**
- * Three statements about what I would be handed, each next to the work that
+ * Four statements about what I would be handed, each next to the work that
  * proves it.
  *
  * This replaced a keyword list, and the difference is the point: a list of nouns

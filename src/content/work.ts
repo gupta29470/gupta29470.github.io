@@ -7,7 +7,8 @@
  *    remembered. Where a claim could not be verified it was left out rather
  *    than softened. See the "not claimed" note at the bottom of this file.
  *  - The phone number on both resumes is deliberately absent.
- *  - MediRead is first: it is the newest work.
+ *  - Local LLM Studio is first: it is the newest work and the closest to
+ *    local inference.
  */
 
 export const profile = {
@@ -27,7 +28,7 @@ export const profile = {
 /** Small, checkable facts set under the name. No adjectives. */
 export const facts: { label: string; value: string }[] = [
   { label: "Experience", value: "5 years building production software" },
-  { label: "Now", value: "Applied AI: retrieval, voice, developer tools" },
+  { label: "Now", value: "Applied AI: LLM agents, RAG, local inference" },
   { label: "Looking for", value: "AI engineering roles" },
   { label: "Based in", value: "India" },
 ];
@@ -61,29 +62,34 @@ export type Work = {
 export const work: Work[] = [
   {
     no: "01",
-    slug: "mediread",
-    title: "MediRead",
-    summary: "Reads a lab report on the phone, verifies every value against the page it came from, and explains it from a versioned knowledge base.",
-    focus: ["On-device extraction", "Deterministic verification", "Explanation gating"],
-    kind: "On-device lab-report explainer",
+    slug: "local-llm-studio",
+    title: "Local LLM Studio",
+    summary:
+      "A local-first store agent: a fine-tuned Gemma calls six read-only store tools and streams grounded answers with product cards, all on one machine.",
+    focus: ["Local inference", "QLoRA fine-tuning", "Store tools"],
+    kind: "Local-first ecommerce support agent",
     year: "2026",
-    repo: "https://github.com/gupta29470/mediread",
+    repo: "https://github.com/gupta29470/local-llm-studio",
     context:
-      "A lab report is dense, and the explanation a person gets is usually either generic or produced somewhere else. MediRead reads a PDF or photo on the device, extracts each result with its page and bounding box, verifies the value, unit and printed range in code, and explains it from a versioned knowledge base. Ambiguous or unknown results are flagged with a reason rather than guessed. It is a self-directed learning project, not a clinical tool.",
+      "An ecommerce support answer is only as good as the records behind it: the product, the order, the refund. Local LLM Studio runs that loop on one machine. A 4-bit Gemma 4 E4B, fine-tuned with a rank-8 QLoRA adapter on 5,000 SFT examples, calls six read-only store tools over SQLite. The UI streams the answer with its tool trace and product cards, and keeps a plain general-chat mode beside it so the adapter and the base model can be compared through the same shell.",
     flow: [
-      "Ingest. Digital pages keep their embedded text; scanned and hybrid pages go through OCR. Every result keeps its page and box, and uncertain fields are flagged rather than guessed.",
-      "Verify. The deterministic engine identifies the test, parses the value and unit, and compares against the range printed on the report. Nothing is calculated on the person's behalf.",
-      "Explain. An approved knowledge entry produces the explanation; ambiguous, unknown, draft and blocked results are withheld with the reason, and every claim keeps its source.",
+      "Ask. Store mode sends the question to the fine-tuned 4-bit Gemma 4 E4B; the general-chat mode sits beside it, and for evaluation the Base model gets the same tools as a control.",
+      "Ground. The agent calls six read-only tools — search_products, get_product, get_order, list_orders, get_customer and list_refunds — across 594 products, 800 orders and 1,182 reviews, then streams the answer with its tool trace and product cards.",
+      "Serve. MLX runs both variants locally in about 8.5 GB combined resident memory. Lazy loading defers the second model for a ~4.2 GB startup saving; a 26,214-token request budget, a bounded queue and serialized inference keep the server stable, with prefix-cache telemetry on top.",
+      "Evaluate. A 40-prompt fresh-chat benchmark put the store agent at 94.6% (35/37) against 83.8% for the tool-enabled Base control. Runtime fixes cut failures from 8 to 2 of 37 without retraining; 10/10 integration checks and a 5-request concurrency soak passed.",
     ],
-    youtube: "vYLK22f-utg",
-    youtubeCredit: "MediRead walkthrough",
+    // Placeholder: there is no Local LLM Studio walkthrough recorded yet, so
+    // this points at Codewalk's video for now.
+    youtube: "WANW43ciXhY",
+    youtubeCredit: "Codewalk walkthrough (placeholder)",
     tech: [
-      "Flutter and Dart app, Kotlin bridge",
-      "Python ingestion: PyMuPDF, OCR routing, structured extraction, page/bbox provenance",
-      "Deterministic test, value, unit and printed-range verification",
-      "Versioned knowledge package with sources and evidence",
-      "Model work: PyTorch, PEFT/LoRA, Transformers; Qwen3 0.6B fine-tune, FP32/INT8 LiteRT-LM export, on-device inference",
-      "Offline on Android; no network calls carry report data",
+      "Python, FastAPI, MLX, PyTorch, PEFT/LoRA, SQLite",
+      "Model: 4-bit Gemma 4 E4B, rank-8 QLoRA adapter fine-tuned on 5,000 SFT examples",
+      "Six read-only store tools across 594 products, 800 orders and 1,182 reviews",
+      "Streaming local UI: tool traces, product cards, TTFT, tok/s and prefix-cache telemetry",
+      "MLX serving: lazy-loaded variant, 26,214-token request budget, bounded queue, serialized inference",
+      "KV-cache reuse, prefix caching and prefill/decode measurement",
+      "Evaluation: 40-prompt fresh-chat benchmark, 10/10 integration checks, 5-request concurrency soak",
     ],
     plate: null,
   },
@@ -109,7 +115,7 @@ export const work: Work[] = [
       "Python, FastAPI, SQLAlchemy 2.0, Pydantic v2",
       "PostgreSQL 16 (state and version fences), Redis 7 (streams, locks, counters)",
       "tree-sitter parsing, 14 languages, parent and child chunks",
-      "Retrieval: symbol walk over the code graph plus batched vector search",
+      "Retrieval: symbol walk over the code graph plus batched vector search in ChromaDB; the code graph is stored in DuckDB",
       "Models: bring your own key, 13 providers behind one gateway",
       "Evaluation: versioned suites, deterministic scorers, an LLM judge, variance derived thresholds",
       "Next.js and TypeScript front end, Docker, Prometheus and Grafana, Go edge gateway",
@@ -123,7 +129,7 @@ export const work: Work[] = [
     summary: "A phone agent that listens, answers out loud, and yields when interrupted.",
     focus: ["Real-time voice", "Streaming and barge-in"],
     kind: "Real-time voice agents",
-    year: "2025",
+    year: "2026",
     repo: "https://github.com/gupta29470/voice-flow",
     youtube: "WMqto41-tRw",
     youtubeCredit: "VoiceFlow demo",
@@ -166,11 +172,11 @@ export const experience: ExperienceEntry[] = [
     role: "Mobile Engineer",
     period: "Oct 2024 to present",
     where: "Kmart and Target Australia",
-    summary: "Retail app used by 3.74M people across Australia and New Zealand.",
+    summary: "Retail app used by 3.74M people across Australia and New Zealand; metrics over 8 months.",
     points: [
-      "Performance: WebView memory 2GB to 400MB; token clear 2,000ms to 10ms; product-list first load 6 to 9s down to 131ms; logged-in product page 3,054ms to 231ms.",
-      "Next-Gen Home Screen: co-designed the Contentful-driven architecture with shared BLoC patterns across 10+ modules, supporting 38.9M sessions with no major state-management defects after release.",
-      "Shoppable UGC (Tolstoy): owned the SDK integration and vendor rollout. 17M events, 923K users, 24% conversion among interactors, one month ahead of schedule.",
+      "Owned load-time and memory improvements: WebView memory 2GB to 400MB; token clear 2,000ms to 10ms; product-list first load 6 to 9s down to 131ms; logged-in product page 3,054ms to 231ms.",
+      "Co-owned the Next-Gen Home Screen: co-designed the Contentful-driven architecture with shared BLoC patterns across 10+ modules, carrying 38.9M sessions with no major post-release defects.",
+      "Owned Shoppable UGC (Tolstoy): SDK integration and vendor rollout across 17M events and 923K users; 24% purchase conversion among first-time users, shipped one month early.",
       "Connectivity platform: screen-aware offline handling with auto-recovery, 2 to 7s faster reconnect across AU/NZ devices.",
       "Rich push: native iOS media notifications (images, video and GIFs) through Braze.",
       "Engineering standards: ran BLoC and code-quality brown-bags for 10 to 12 engineers; drove review practice and tech-debt cleanup.",
@@ -181,9 +187,9 @@ export const experience: ExperienceEntry[] = [
     role: "Frontend Developer (Flutter)",
     period: "Oct 2023 to Jul 2024",
     where: "Digital Dining",
-    summary: "Built the guest-facing dining product from nothing, live across 300+ restaurants in Bangalore.",
+    summary: "Co-built the guest-facing dining product from nothing, live across 300+ restaurants in Bangalore.",
     points: [
-      "Owned the product end to end from first screen to production rollout across 300+ restaurants.",
+      "Co-owned Digital Dining: built the home, menu, cart and pay-bill flows from zero; live at 300+ restaurants in Bangalore.",
     ],
   },
   {
@@ -204,7 +210,7 @@ export const experience: ExperienceEntry[] = [
     where: "Social investing platform, 100K+ users",
     summary: "Four product surfaces on a social investing platform, plus the onboarding that introduced them.",
     points: [
-      "Built Trade Feeds (~50K users), Tag-Based Group Discovery (~24K), In-App Rating (~300K) and the current-affairs feed (~34K).",
+      "Owned four product surfaces: Trade Feeds (50K users), Tag-Based Group Discovery (24K), In-App Rating (300K ratings) and the current-affairs feed (34K).",
       "Maintained and supported the Leagues, Polls and Paper Trading games used by 100K+ users.",
       "Created demo-gameplay onboarding: 63.5K interactions and a ~10% lift in new-user engagement.",
       "Refactored Groups to BLoC, cutting load time by ~50%.",
@@ -230,18 +236,24 @@ export type Capacity = {
 export const capacities: Capacity[] = [
   {
     no: "01",
+    name: "Local inference and fine-tuning",
+    body: "A small model, fine-tuned and served on one machine: a rank-8 QLoRA adapter, six read-only store tools, both variants in about 8.5 GB, and a bounded queue with serialized inference and prefix-cache telemetry. 94.6% store-agent accuracy on a 40-prompt benchmark.",
+    proof: "Local LLM Studio",
+  },
+  {
+    no: "02",
     name: "Retrieval and review agents",
     body: "I build the gather, rank and answer loop, and I can name the step that drops evidence when it fails. On Codewalk: one shared gather, one ranking call, and coverage from per-batch verdicts — an incomplete review cannot look clean.",
     proof: "Codewalk",
   },
   {
-    no: "02",
+    no: "03",
     name: "Real-time voice",
     body: "A cascaded pipeline over a live call: speech to text, a model with tool calls, speech back out, and barge-in so a caller can interrupt mid-sentence. Average and p95 per turn, because the tail is what the caller feels.",
     proof: "VoiceFlow",
   },
   {
-    no: "03",
+    no: "04",
     name: "Production instinct",
     body: "Five years shipping to real users, which is where the habits come from. I measure before optimising, assume the connection drops, and expect someone to open it on a bad network. Flutter and SwiftUI are the background, not the direction.",
     proof: "ANKO GCC · retail app, 3.74M users",
@@ -251,12 +263,10 @@ export const capacities: Capacity[] = [
 /**
  * The vocabulary, in one place.
  *
- * The three statements above answer "what would you hand me"; this answers the
+ * The four statements above answer "what would you hand me"; this answers the
  * narrower "what is it built with", which a visitor should not have to open a
- * project sheet to find. It is the resume's skills block with the tail trimmed
- * — the same six groups, kept shorter here because the page has room to say
- * less than the one-pager does. Every term also appears in one of the project
- * `tech` lists, so it claims nothing they do not already support.
+ * project sheet to find. It is the resume's "What I've worked with" block:
+ * the same five groups, in the same order.
  */
 export type Skill = {
   group: string;
@@ -265,30 +275,27 @@ export type Skill = {
 
 export const skills: Skill[] = [
   {
-    group: "Retrieval & indexing",
+    group: "LLM systems",
     items:
-      "RAG, parent-child chunking, embeddings, symbol graphs, ranking, citations, ChromaDB, DuckDB",
+      "RAG, parent–child chunking, embeddings, tool calling, MCP, evals, LLM-as-judge, ChromaDB, DuckDB",
   },
   {
-    group: "Agents & evaluation",
-    items: "Agent runtimes, function calling, MCP, evaluation harnesses, LLM judge",
-  },
-  {
-    group: "Real-time AI",
-    items: "WebSockets and SSE, speech to text and TTS, endpointing, barge-in, per-stage latency",
-  },
-  {
-    group: "Model & on-device",
+    group: "Models & inference",
     items:
-      "PyTorch, PEFT/LoRA, Transformers, LiteRT-LM, FP32/INT8 export, on-device inference",
+      "PyTorch, PEFT/LoRA, QLoRA, Transformers, MLX, prefix caching, KV cache, TTFT, prefill/decode",
   },
   {
-    group: "Backend & infra",
-    items: "Python, FastAPI, PostgreSQL, Redis, Docker, CI/CD, retries with backoff",
+    group: "Real-time",
+    items: "WebSockets, SSE, streaming, STT/TTS, endpointing, barge-in, per-stage latency",
+  },
+  {
+    group: "Backend & tools",
+    items:
+      "Python, FastAPI, PostgreSQL, Redis, SQLite, Docker, CI/CD, tree-sitter",
   },
   {
     group: "Mobile & languages",
-    items: "Flutter (BLoC), SwiftUI, Firebase, Kotlin · Python, Dart, SQL",
+    items: "Flutter (BLoC), SwiftUI, Kotlin, Firebase · Python, Dart, SQL",
   },
 ];
 

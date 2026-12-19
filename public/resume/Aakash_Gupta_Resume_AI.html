@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aakash Gupta | AI Engineer Resume</title>
+  <title>Aakash Gupta | Applied AI Engineer Resume</title>
   <style>
     @page {
       size: A4;
@@ -18,37 +18,50 @@
     }
 
     :root {
-      --ink: #1a1a2e;
-      --muted: #5c5c6e;
-      --faint: #8a8a99;
+      --ink: #17171f;
+      --muted: #5b5b6b;
+      --faint: #878794;
       --accent: #4338ca;
-      --rule: #e4e4ec;
+      --rule: #e2e2ea;
     }
 
     body {
       font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 8.8pt;
-      line-height: 1.28;
+      font-size: 9.4pt;
+      line-height: 1.33;
       color: var(--ink);
-      padding: 8mm 13mm 2mm;
       background: #fff;
+      padding: 7.4mm 12mm 2mm;
+      zoom: 0.97;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     /* ── header ───────────────────────────── */
     header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 16pt;
+      font-size: 19.1pt;
       font-weight: 700;
-      letter-spacing: 2.4px;
+      letter-spacing: 2.6px;
     }
 
-    .tagline { font-size: 9.6pt; color: var(--accent); font-weight: 600; margin-top: 2px; letter-spacing: .4px; }
-  .contact {
-      font-size: 8.5pt;
+    .tagline {
+      font-size: 10.4pt;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 1px;
+      letter-spacing: .5px;
+    }
+
+    .contact {
+      font-size: 8.9pt;
       color: var(--muted);
       margin-top: 4px;
     }
@@ -61,23 +74,43 @@
 
     .contact span.sep {
       color: var(--faint);
-      padding: 0 5px;
+      padding: 0 4px;
     }
 
     /* ── sections ─────────────────────────── */
     h2 {
-      font-size: 8.4pt;
+      font-size: 8.8pt;
       font-weight: 700;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.7px;
       text-transform: uppercase;
       color: var(--accent);
       border-bottom: 1px solid var(--rule);
       padding-bottom: 2px;
-      margin: 8px 0 4px;
+      margin: 7px 0 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      flex: none;
     }
 
     .summary {
-      color: var(--muted);
+      color: #33333f;
+      font-size: 9.4pt;
+      line-height: 1.36;
+    }
+
+    .summary b,
+    .subtitle b {
+      font-weight: 600;
+      color: var(--ink);
     }
 
     /* ── entries ──────────────────────────── */
@@ -97,12 +130,11 @@
 
     .title {
       font-weight: 700;
-      font-size: 9.5pt;
+      font-size: 10.3pt;
     }
 
     .title a {
-      color: var(--accent);
-      text-decoration: none;
+      color: var(--ink);
     }
 
     .title .org {
@@ -110,23 +142,26 @@
     }
 
     .date {
-      font-size: 8.3pt;
+      font-size: 8.7pt;
       color: var(--faint);
       white-space: nowrap;
       margin-left: 12px;
     }
 
     .subtitle {
-      font-size: 8.5pt;
+      font-size: 9.0pt;
       color: var(--muted);
-      font-style: italic;
-      margin-bottom: 2px;
+      margin: 1px 0 1px;
     }
 
     .detail {
-      font-size: 8.2pt;
+      font-size: 8.6pt;
       color: var(--faint);
       font-weight: 400;
+    }
+
+    .detail a {
+      color: var(--accent);
     }
 
     ul {
@@ -137,8 +172,8 @@
     li {
       padding-left: 10px;
       position: relative;
-      margin-bottom: 2.5px;
-      color: #33333f;
+      margin-bottom: 2.8px;
+      color: #30303b;
     }
 
     li::before {
@@ -146,7 +181,7 @@
       position: absolute;
       left: 0;
       color: var(--accent);
-      font-size: 7.5pt;
+      font-size: 8.0pt;
     }
 
     li b {
@@ -155,7 +190,7 @@
     }
 
     .stack {
-      font-size: 8.1pt;
+      font-size: 8.5pt;
       color: var(--faint);
       margin-top: 4px;
       padding-left: 10px;
@@ -166,9 +201,21 @@
       font-weight: 600;
     }
 
+    .minor .title {
+      font-size: 9.8pt;
+    }
+
+    .minor .subtitle {
+      font-size: 8.8pt;
+    }
+
     /* ── skills ───────────────────────────── */
     .skills p {
-      margin-bottom: 8px;
+      margin-bottom: 5px;
+    }
+
+    .skills p:last-child {
+      margin-bottom: 0;
     }
 
     .skills b {
@@ -180,158 +227,162 @@
     }
 
     .education {
-      font-size: 8.5pt;
+      font-size: 9.0pt;
       color: var(--muted);
     }
 
     .education .sep {
       color: var(--faint);
     }
-  </style></head>
+  </style>
+</head>
 
 <body>
 
-
   <header>
     <h1>AAKASH GUPTA</h1>
-  <div class="tagline">Applied AI Engineer</div>
+    <div class="tagline">Applied AI Engineer</div>
     <div class="contact">
+      India <span class="sep">·</span>
       <a href="tel:+918452811470">+91 84528 11470</a> <span class="sep">·</span>
       <a href="mailto:aa.1998.gupta@gmail.com">aa.1998.gupta@gmail.com</a> <span class="sep">·</span>
       <a href="https://github.com/gupta29470">GitHub&nbsp;↗</a> <span class="sep">·</span>
       <a href="https://www.linkedin.com/in/aakash98gupta/">LinkedIn&nbsp;↗</a> <span class="sep">·</span>
-      <a href="https://www.codewalk.xyz/app">codewalk.xyz&nbsp;↗</a>
+      <a href="https://gupta29470.github.io/">Portfolio&nbsp;↗</a>
     </div>
   </header>
 
-  <h2>Applied AI: what I build now</h2>
+  <h2>Summary</h2>
+  <p class="summary">Applied AI engineer with <b>5+</b> years of production engineering, building and evaluating LLM agents, RAG, and local inference.</p>
+
+  <h2>Selected Projects</h2>
 
   <div class="entry">
     <div class="row">
-      <span class="title"><a href="https://github.com/gupta29470/mediread">MediRead&nbsp;↗</a>: On-Device Lab-Report Explainer
-        <span class="detail">· <a href="https://youtu.be/vYLK22f-utg">demo video</a></span></span>
+      <span class="title"><a href="https://github.com/gupta29470/local-llm-studio">Local LLM Studio&nbsp;↗</a>
+        <span class="detail">· local-first ecommerce support agent</span></span>
+      <span class="date">2026</span>
     </div>
     <ul>
-      <li><b>On-device extraction:</b> PDF and photo import with embedded-text/OCR routing; every result keeps its
-        page and bounding box. Evaluated on 10 reports / 66 pages &rarr; 325 results (292 verified, 33 flagged).</li>
-      <li><b>Deterministic safety:</b> Numbers, units, printed ranges and per-field permissions are checked in code;
-        ambiguous, unknown and blocked results are flagged and withheld, never guessed, and explanations are gated
-        to approved knowledge.</li>
+      <li><b>Local store agent:</b> Fine-tuned a 4-bit Gemma 4 E4B with rank-8 QLoRA on <b>5,000</b> SFT examples
+        and integrated 6 read-only store tools across 594 products, 800 orders, and 1,182 reviews; streams answers
+        with tool traces and product cards in a local UI.</li>
+      <li><b>Inference engineering:</b> Built a local MLX inference stack: ~<b>8.5</b> GB combined resident memory
+        with both models loaded, ~4.2 GB startup saving via lazy loading, prefix-cache telemetry, a
+        26,214-token request budget, bounded queue, and serialized inference.</li>
+      <li><b>Evaluation:</b> Achieved <b>94.6%</b> store-agent accuracy (35/37) vs. 83.8% for the tool-enabled Base
+        control on a 40-prompt fresh-chat benchmark; cut failures from 8 to 2 of 37 (75% fewer) through runtime
+        fixes, without retraining; passed 10/10 integration checks plus a 5-request concurrency soak.</li>
     </ul>
-    <p class="stack"><b>Stack:</b> Flutter, Dart, Kotlin, Python, PyTorch, PEFT/LoRA, Transformers, LiteRT-LM,
-      PyMuPDF, OCR</p>
+    <p class="stack"><b>Stack:</b> Python, FastAPI, MLX, PyTorch, PEFT/LoRA, SQLite</p>
   </div>
 
   <div class="entry">
     <div class="row">
-      <span class="title"><a href="https://www.codewalk.xyz/app">Codewalk&nbsp;↗</a>: AI Code Intelligence Platform
-        <span class="detail">· <a href="https://www.youtube.com/watch?v=WANW43ciXhY">demo video</a></span></span>
+      <span class="title"><a href="https://www.codewalk.xyz/app">Codewalk&nbsp;↗</a>
+        <span class="detail">· AI code intelligence platform</span>
+        <span class="detail">· <a href="https://www.youtube.com/watch?v=WANW43ciXhY">demo</a></span></span>
+      <span class="date">2026</span>
     </div>
-    <div class="subtitle">Indexing, RAG-based chat, and parallel code review over a repository, as one product</div>
+    <div class="subtitle">Repository indexing, grounded code Q&amp;A and parallel review in one product</div>
     <ul>
-      <li><b>Repository indexing:</b> Tree-sitter AST parsing with parent-child chunking, so retrieval sees a whole
-        symbol instead of a fragment. Re-indexing embeds only changed files and publishes the index atomically.</li>
-      <li><b>Parallel code review:</b> A <b>4</b>-worker pipeline producing revision-grounded findings and coverage
-        verdicts; on a <b>13</b>-defect controlled benchmark it found all <b>13</b> with <b>1</b> false positive
-        (<b>0.93</b> precision, <b>1.00</b> recall).</li>
-      <li><b>Retrieval evaluation:</b> Evaluated a pinned FastAPI codebase (<b>2,927</b> files, <b>12,042</b> chunks,
-        indexed content verified against the checkout) across <b>11</b> hand-labelled queries and <b>4</b> repeat runs:
-        <b>Recall@5</b> <b>0.68</b> and MRR <b>0.61</b>.</li>
-      <li><b>Answer-quality evaluation:</b> A <b>10</b>-task code-Q&amp;A suite. Across two runs, manually audited
-        <b>60</b> claims: <b>28/30</b> and <b>27/30</b> expected claims supported, with no explicitly incorrect
-        claims observed; identified completeness gaps and limitations in automated judging.</li>
+      <li><b>Repository RAG chat:</b> Tree-sitter indexing across <b>12,042</b> FastAPI chunks and <b>33,379</b> React chunks
+        powers code Q&amp;A with file/line citations and visible tool-call trajectories.</li>
+      <li><b>Parallel PR code review:</b> batches GitHub diffs, grounds findings to the reviewed revision, and reports
+        per-batch coverage.</li>
+      <li><b>Evaluation:</b> <b>18/18</b> evaluated FastAPI RAG holdout queries were correct at a <b>15.5s</b>
+        median response time; completed an 8/8-batch review of a 40-file Twenty PR with revision-grounded findings.</li>
     </ul>
     <p class="stack"><b>Stack:</b> Python, FastAPI, PostgreSQL, Redis, tree-sitter, ChromaDB, DuckDB, Next.js, Docker</p>
   </div>
 
-  <div class="entry">
+  <div class="entry minor">
     <div class="row">
-      <span class="title"><a href="https://github.com/gupta29470/voice-flow">VoiceFlow&nbsp;↗</a>: Real-Time Voice AI
-        Platform <span class="detail">· <a href="https://youtu.be/WMqto41-tRw">demo video</a></span></span>
+      <span class="title"><a href="https://github.com/gupta29470/voice-flow">VoiceFlow&nbsp;↗</a>
+        <span class="detail">· real-time voice AI</span>
+        <span class="detail">· <a href="https://youtu.be/WMqto41-tRw">demo</a></span></span>
+      <span class="date">2026</span>
     </div>
     <ul>
-      <li><b>Cascaded streaming pipeline:</b> Places real phone calls: Twilio Media Streams → Deepgram STT → LLM
-        (function calling) → Cartesia/ElevenLabs TTS over WebSockets, <b>8&nbsp;kHz</b> mu-law end to end.</li>
-      <li><b>Barge-in and turn-taking:</b> STT endpointing for turn detection; cancellable speak tasks and Twilio
-        clear events, so a caller can interrupt mid-sentence.</li>
-      <li><b>Latency engineering:</b> Sentence-level LLM→TTS streaming for low time-to-first-audio; per-turn
-        STT/LLM/TTS/E2E average and <b>p95</b> on a live dashboard, tagged with provider and model.</li>
-      <li><b>Workflows and captures:</b> Loan recovery, EMI, banking and sales as configuration; tools persist
-        structured promise-to-pay, lead-qualify and escalate results; EN/HI/Hinglish with language-aware voices.</li>
+      <li><b>Built a real-time phone agent:</b> Twilio Media Streams &rarr; Deepgram STT &rarr; LLM tool calling
+        &rarr; Cartesia/ElevenLabs TTS, with barge-in, <b>4</b> configurable workflows, EN/HI/Hinglish and per-turn
+        latency telemetry.</li>
     </ul>
-    <p class="stack"><b>Stack:</b> Python, FastAPI, WebSockets, Twilio, Deepgram, Cartesia, ElevenLabs,
-      SQLite, Next.js, Render &middot; Vercel</p>
   </div>
 
-  <h2>Production experience: how I got to the models</h2>
-  <p class="subtitle" style="margin-bottom:4px">Five years, newest first, before the AI work above.</p>
+  <h2>Experience</h2>
 
   <div class="entry">
     <div class="row">
       <span class="title"><span class="org">ANKO GCC</span> · Mobile Engineer</span>
-      <span class="date">Oct 2024 to Present</span>
+      <span class="date">Oct 2024 &ndash; Present</span>
     </div>
-    <div class="subtitle">Kmart &amp; Target Australia, retail app at <b>3.74M</b> active users</div>
+    <div class="subtitle">Kmart &amp; Target Australia retail app · <b>3.74M</b> active users · metrics over 8 months</div>
     <ul>
-      <li><b>Performance engineering:</b> WebView memory <b>2GB → 400MB</b>; token clear <b>2,000ms → 10ms</b>;
-        PLP first load <b>6 to 9s → 131ms</b>; PDP logged-in <b>3,054ms → 231ms</b>.</li>
-      <li><b>Next-Gen Home Screen:</b> Co-designed the Contentful-driven architecture and shared BLoC patterns across
-        <b>10+</b> modules, carrying <b>38.9M</b> sessions with no major defects post-release.</li>
-      <li><b>Shoppable UGC (Tolstoy):</b> Owned SDK integration and vendor rollout: <b>17M</b> events, <b>923K</b> users, <b>24%</b> conversion among interactors; shipped <b>1</b> month early.</li>
-      <li><b>Connectivity and standards:</b> Screen-aware offline handling with auto-recovery, <b>2 to 7s</b> faster
-        reconnect; ran BLoC and code-quality brown-bags for <b>10 to 12</b> engineers.</li>
+      <li><b>Owned load-time and memory improvements:</b> PLP first load <b>6&ndash;9&nbsp;s &rarr; 131&nbsp;ms</b>,
+        logged-in PDP 3,054 &rarr; 231&nbsp;ms, WebView memory 2&nbsp;GB &rarr; 400&nbsp;MB and WebView token clear
+        2,000 &rarr; 10&nbsp;ms.</li>
+      <li><b>Co-owned the Next-Gen Home Screen:</b> co-designed the Contentful-driven architecture and shared BLoC
+        patterns across 10+ modules, carrying <b>38.9M</b> sessions with no major post-release defects.</li>
+      <li><b>Owned Shoppable UGC (Tolstoy):</b> SDK integration and vendor rollout across 17M events and 923K
+        users, <b>24%</b> purchase conversion among first-time users, shipped one month early.</li>
+      <li><b>Owned resilience and standards:</b> replaced manual reconnect with screen-aware offline handling and
+        auto-recovery, cutting reconnect time by <b>2&ndash;7&nbsp;s</b>; ran BLoC and code-quality sessions for
+        10&ndash;12 engineers.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="row">
       <span class="title"><span class="org">Explorex Technologies</span> · Frontend Developer (Flutter)</span>
-      <span class="date">Oct 2023 to Jul 2024</span>
+      <span class="date">Oct 2023 &ndash; Jul 2024</span>
     </div>
     <ul>
-      <li>Built Digital Dining (home, menu, cart, pay-bill) from scratch, live at <b>300+ restaurants</b> in Bangalore
-      </li>
+      <li><b>Co-owned Digital Dining:</b> built the home, menu, cart and pay-bill flows from zero; live at <b>300+</b>
+        restaurants in Bangalore.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="row">
-      <span class="title"><span class="org">Threedots</span> · Product Engineer</span>
-      <span class="date">Sep 2021 to Mar 2023</span>
+      <span class="title"><span class="org">Deciml</span> · Flutter Developer</span>
+      <span class="date">May 2023 &ndash; Aug 2023</span>
     </div>
-    <div class="subtitle">Social investing platform, <b>100K+</b> users</div>
+    <div class="subtitle">Owned FAQ and blog content delivery through Firebase Remote Config, removing app-store
+      review from content releases.</div>
+  </div>
+
+  <div class="entry">
+    <div class="row">
+      <span class="title"><span class="org">Threedots</span> · Product Engineer</span>
+      <span class="date">Sep 2021 &ndash; Mar 2023</span>
+    </div>
+    <div class="subtitle">Social investing platform · <b>100K+</b> users</div>
     <ul>
-      <li>Built Trade Feeds (<b>50K users</b>), Tag-Based Group Discovery (<b>24K</b>), In-App Rating (<b>300K</b>),
-        current-affairs feed (<b>34K</b>)</li>
-      <li>Demo-gameplay onboarding: <b>63.5K</b> interactions, <b>+10% new-user engagement</b>; refactored Groups to
-        BLoC, cutting load time <b>50%</b></li>
+      <li><b>Owned four product surfaces:</b> Trade Feeds (50K users), Tag-Based Group Discovery (24K), In-App
+        Rating (<b>300K ratings</b>) and a current-affairs feed (34K).</li>
+      <li><b>Owned activation and speed:</b> demo-gameplay onboarding with 63.5K interactions and +10% new-user
+        engagement; refactored Groups to BLoC, cutting load time <b>50%</b>.</li>
     </ul>
   </div>
 
-  <h2>What I work with</h2>
+  <h2>What I've worked with</h2>
   <div class="skills">
-    <p><b>Retrieval &amp; indexing:</b> <span>RAG, parent-child chunking, embeddings, symbol graphs, ranking,
-        citations, ChromaDB, DuckDB</span></p>
-    <p><b>Agents &amp; evaluation:</b> <span>Agent runtimes, function calling, MCP, evaluation harnesses,
-        LLM-as-judge</span></p>
-    <p><b>Real-time AI:</b> <span>WebSockets and SSE, speech-to-text and TTS, endpointing, barge-in,
-        per-stage latency</span></p>
-    <p><b>Model &amp; on-device:</b> <span>PyTorch, PEFT/LoRA, Transformers &middot; LiteRT-LM, FP32/INT8
-        export, on-device inference</span></p>
-    <p><b>Backend &amp; infra:</b> <span>Python, FastAPI, PostgreSQL, Redis, Docker, CI/CD, retries with
-        backoff</span></p>
-    <p><b>Mobile &amp; languages:</b> <span>Flutter (BLoC), SwiftUI, Firebase, Kotlin</span> &nbsp;·&nbsp;
-        <span>Python, Dart, SQL</span></p>
+    <p><b>LLM systems:</b> <span>RAG, parent&ndash;child chunking, embeddings, tool calling, MCP, evals,
+      LLM-as-judge, ChromaDB, DuckDB</span></p>
+    <p><b>Models &amp; inference:</b> <span>PyTorch, PEFT/LoRA, QLoRA, Transformers, MLX, prefix caching,
+      KV cache, TTFT, prefill/decode</span></p>
+    <p><b>Real-time:</b> <span>WebSockets, SSE, streaming, STT/TTS, endpointing, barge-in, per-stage latency</span></p>
+    <p><b>Backend &amp; tools:</b> <span>Python, FastAPI, PostgreSQL, Redis, SQLite, Docker, CI/CD, tree-sitter</span></p>
+    <p><b>Mobile &amp; languages:</b> <span>Flutter (BLoC), SwiftUI, Kotlin, Firebase</span> &nbsp;·&nbsp;
+      <span>Python, Dart, SQL</span></p>
   </div>
 
-  <p class="education" style="margin-top:2px">
-    <b>Education:</b> Thakur College of Engineering, B.E. IT (2018 to 2021)
+  <p class="education" style="margin-top:5px;font-size:8.5pt">
+    <b>Education:</b> Thakur College of Engineering, B.E. IT (2018&ndash;2021)
     <span class="sep"> · </span>
-    Government Polytechnic Mumbai, Diploma IT (2015 to 2018)
+    Government Polytechnic Mumbai, Diploma IT (2015&ndash;2018)
   </p>
-
-
-
 
 </body>
 

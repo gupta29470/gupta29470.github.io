@@ -31,15 +31,17 @@ export const metadata: Metadata = {
     template: "%s | Aakash Gupta",
   },
   description:
-    "Applied AI engineer with five years of production engineering behind the models. Retrieval, code review agents and real-time voice, built to hold up in production.",
+    "Applied AI engineer with five years of production engineering behind the models. LLM agents, retrieval, local inference and real-time voice, built to hold up in production.",
   keywords: [
     "applied AI engineer",
     "AI engineer",
     "retrieval augmented generation",
+    "local inference",
     "code review agent",
     "real-time voice AI",
     "function calling",
     "agent runtime",
+    "LoRA fine-tuning",
     "Python",
     "FastAPI",
     "Flutter",
@@ -54,13 +56,13 @@ export const metadata: Metadata = {
     siteName: "Aakash Gupta",
     title: "Aakash Gupta | Applied AI Engineer",
     description:
-      "Retrieval, code review agents and real-time voice, with five years of production engineering behind them.",
+      "LLM agents, retrieval, local inference and real-time voice, with five years of production engineering behind them.",
   },
   twitter: {
     card: "summary",
     title: "Aakash Gupta | Applied AI Engineer",
     description:
-      "Retrieval, code review agents and real-time voice, with five years of production engineering behind them.",
+      "LLM agents, retrieval, local inference and real-time voice, with five years of production engineering behind them.",
   },
   robots: {
     index: true,
@@ -88,6 +90,7 @@ const jsonLd = {
   knowsAbout: [
     "Applied AI",
     "Retrieval Augmented Generation",
+    "Local LLM inference",
     "Real-time voice agents",
     "Parameter-efficient fine-tuning",
     "Mobile engineering",
