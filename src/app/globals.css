@@ -214,6 +214,10 @@
     text-align: center;
   }
 
+  :root[data-theme="specimen"] .hero-actions {
+    justify-content: center;
+  }
+
   :root[data-theme="specimen"] .metric-card {
     text-align: center;
   }

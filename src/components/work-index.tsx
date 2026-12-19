@@ -83,6 +83,8 @@ function IndexRow({
               </span>
             </button>
           ) : null}
+
+          <span className="meta w-full text-brand">{item.outcome}</span>
         </span>
 
         <span className="hidden min-w-0 font-serif text-[14.5px] leading-snug text-ink/80 lg:col-start-3 lg:row-start-1 lg:block">
@@ -264,6 +266,9 @@ function WorkSheet({
                 <h3 className="display text-brand text-[13vw] md:text-[4.2rem]">
                   {item.title}
                 </h3>
+                <p className="mt-3 max-w-[42ch] font-serif text-[17px] leading-snug text-ink/80">
+                  {item.outcome}
+                </p>
                 <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2">
                   {item.focus.map((tag) => (
                     <li
@@ -312,6 +317,12 @@ function WorkSheet({
             </p>
           </Section>
 
+          <Section title="The decision I'd defend">
+            <p className="max-w-[64ch] font-serif text-[18px] leading-[1.6] md:text-[20px]">
+              {item.decision}
+            </p>
+          </Section>
+
           <Section title="How it flows" note={`${item.flow.length} steps`}>
             <ol>
               {item.flow.map((step, i) => (
@@ -328,6 +339,12 @@ function WorkSheet({
             </ol>
           </Section>
 
+          <Section title="Evidence">
+            <p className="max-w-[64ch] font-serif text-[18px] leading-[1.6] md:text-[20px]">
+              {item.evidence}
+            </p>
+          </Section>
+
           {item.youtube ? (
             <Section title="Demo" id="demo">
               <VideoEmbed
@@ -336,6 +353,22 @@ function WorkSheet({
               />
             </Section>
           ) : null}
+
+          <Section title="Limits">
+            <ul className="max-w-[68ch]">
+              {item.limits.map((line) => (
+                <li
+                  key={line}
+                  className="grid grid-cols-[1.5rem_1fr] gap-x-3 border-t border-rule py-3"
+                >
+                  <span className="meta pt-[3px] text-cool" aria-hidden>
+                    ·
+                  </span>
+                  <span className="min-w-0 font-serif text-[15.5px] leading-[1.6]">{line}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
 
           <Section title="Tech stack and tools">
             <ul className="max-w-[68ch]">

@@ -15,7 +15,7 @@ export const profile = {
   name: "Aakash Gupta",
   role: "Applied AI Engineer",
   tagline: "Five years in production engineering, now building applied AI.",
-  subtitle: "Systems, RAG, local inference & production engineering.",
+  thesis: "I build LLM systems and measure whether they actually work.",
   email: "aa.1998.gupta@gmail.com",
   github: "https://github.com/gupta29470",
   linkedin: "https://www.linkedin.com/in/aakash98gupta/",
@@ -26,17 +26,10 @@ export const profile = {
   codewalk: "https://www.codewalk.xyz/app",
 } as const;
 
-/** Small, checkable facts set under the name. No adjectives. */
-export const facts: { label: string; value: string }[] = [
-  { label: "Experience", value: "5 years building production software" },
-  { label: "Now", value: "Applied AI: LLM agents, RAG, local inference" },
-  { label: "Looking for", value: "AI engineering roles" },
-  { label: "Based in", value: "India" },
-];
-
 /**
- * The four numbers the site leads with. Each one is a resume claim with its
+ * The three AI results the site leads with. Each one is a resume claim with its
  * qualifier, so the large figure never stands without the thing it measured.
+ * The production-scale number (131 ms PLP load) lives in Experience.
  */
 export const proofPoints: { value: string; label: string; detail: string }[] = [
   {
@@ -44,12 +37,6 @@ export const proofPoints: { value: string; label: string; detail: string }[] = [
     label: "Eval accuracy",
     detail:
       "Store-agent accuracy (35/37) on a 40-prompt fresh-chat benchmark, against 83.8% for the tool-enabled Base control.",
-  },
-  {
-    value: "131 ms",
-    label: "PLP load time",
-    detail:
-      "Product-list first load, down from 6 to 9 s, on a retail app with 3.74M active users.",
   },
   {
     value: "8.5 GB",
@@ -64,6 +51,13 @@ export const proofPoints: { value: string; label: string; detail: string }[] = [
       "Evaluated FastAPI RAG holdout queries correct, at a 15.5 s median response time.",
   },
 ];
+
+/**
+ * The reading rule for the evidence in the project sheets. It is one paragraph
+ * because the point is to make the method obvious, not to write a methodology.
+ */
+export const evaluationNote =
+  "A control gets the same prompt and the same tools. Local LLM Studio is scored against a tool-enabled Base control on the same 40 fresh-chat prompts; Codewalk uses a holdout query set; VoiceFlow records per-turn latency as average and p95.";
 
 export type PlateName = "codewalk" | "local-llm-studio" | "voice-flow";
 
@@ -80,6 +74,14 @@ export type Work = {
   /** Where the thing lives. Absent when there is no public link. */
   repo?: string;
   product?: string;
+  /** The headline result, shown in the index and under the sheet title. */
+  outcome: string;
+  /** The hard call I made, in one or two sentences. */
+  decision: string;
+  /** What was measured, against what. */
+  evidence: string;
+  /** Honest limits, so the claims above have edges. */
+  limits: string[];
   context: string;
   /** The flow, one step per line. Kept to a handful; this is not a spec. */
   flow: string[];
@@ -102,13 +104,22 @@ export const work: Work[] = [
     kind: "Local-first ecommerce support agent",
     year: "2026",
     repo: "https://github.com/gupta29470/local-llm-studio",
+    outcome: "94.6% store-agent accuracy, against 83.8% for the tool-enabled Base",
+    decision:
+      "All MLX forward passes go through one process-wide lock. The gate admits five, queues ten, then answers 429, and each request is capped at 26,214 tokens. I chose an explicit refusal over the risk of exhausting unified memory.",
+    evidence:
+      "A 40-prompt fresh-chat benchmark scored the fine-tuned store agent at 94.6% (35/37), against 83.8% for the tool-enabled Base control. Runtime fixes cut failures from 8 to 2 of 37 without retraining; 10/10 integration checks and a 5-request concurrency soak passed.",
+    limits: [
+      "MLX requires Apple Silicon.",
+      "The adapter predates the latest catalogue merge; accuracy on the merged catalogue has not been exhaustively benchmarked.",
+      "Customer, order, payment and refund records are synthetic demo data; product images load from the DummyJSON CDN.",
+    ],
     context:
       "An ecommerce support answer is only as good as the records behind it: the product, the order, the refund. Local LLM Studio runs that loop on one machine. A 4-bit Gemma 4 E4B, fine-tuned with a rank-8 QLoRA adapter on 5,000 SFT examples, calls six read-only store tools over SQLite. The UI streams the answer with its tool trace and product cards, and keeps a plain general-chat mode beside it so the adapter and the base model can be compared through the same shell.",
     flow: [
       "Ask. Store mode sends the question to the fine-tuned 4-bit Gemma 4 E4B; the general-chat mode sits beside it, and for evaluation the Base model gets the same tools as a control.",
       "Ground. The agent calls six read-only tools (search_products, get_product, get_order, list_orders, get_customer and list_refunds) across 594 products, 800 orders and 1,182 reviews, then streams the answer with its tool trace and product cards.",
       "Serve. MLX runs both variants locally in about 8.5 GB combined resident memory. Lazy loading defers the second model for a ~4.2 GB startup saving; a 26,214-token request budget, a bounded queue and serialized inference keep the server stable, with prefix-cache telemetry on top.",
-      "Evaluate. A 40-prompt fresh-chat benchmark put the store agent at 94.6% (35/37) against 83.8% for the tool-enabled Base control. Runtime fixes cut failures from 8 to 2 of 37 without retraining; 10/10 integration checks and a 5-request concurrency soak passed.",
     ],
     // Placeholder: there is no Local LLM Studio walkthrough recorded yet, so
     // this points at Codewalk's video for now.
@@ -134,6 +145,15 @@ export const work: Work[] = [
     kind: "Code intelligence platform",
     year: "2026",
     product: "https://www.codewalk.xyz/app",
+    outcome: "18/18 RAG holdout queries correct, 15.5 s median response time",
+    decision:
+      "Review coverage is a first-class verdict: every batch reports how much of its diff it covered, so an incomplete review cannot look clean. Findings are grounded against the checked-out revision before they are stored.",
+    evidence:
+      "18/18 evaluated FastAPI RAG holdout queries were correct at a 15.5 s median response time. An 8/8-batch review of a 40-file Twenty PR produced revision-grounded findings.",
+    limits: [
+      "The evaluation is scoped to one pinned FastAPI codebase and one 40-file Twenty PR, not a cross-repository benchmark.",
+      "Model quality depends on the provider key you bring.",
+    ],
     context:
       "Reading an unfamiliar repository is slow, and reviewing a diff carefully is slower. Both jobs are mostly about finding the few facts that matter, and being able to point at where they came from. Codewalk indexes a repository once, answers questions about it with citations, and reviews changes against rules written down in a rubric pack.",
     flow: [
@@ -163,6 +183,14 @@ export const work: Work[] = [
     kind: "Real-time voice agents",
     year: "2026",
     repo: "https://github.com/gupta29470/voice-flow",
+    outcome: "4 configurable workflows, with barge-in and per-turn p95",
+    decision:
+      "Barge-in is part of the pipeline, not a feature. When the caller talks over the agent, the in-flight synthesis is cancelled and the buffered audio is stopped mid-sentence.",
+    evidence:
+      "Every turn records STT, LLM, TTS and end-to-end latency with average and p95, tagged by provider and model. Four configurable workflows run on the same pipeline, in EN, HI and Hinglish.",
+    limits: [
+      "Demo-scale concurrency: calls run as async pipelines in one process. Production would add Postgres, dial queues and horizontal media workers.",
+    ],
     youtube: "WMqto41-tRw",
     youtubeCredit: "VoiceFlow demo",
     context:
@@ -209,9 +237,7 @@ export const experience: ExperienceEntry[] = [
       "Owned load-time and memory improvements: WebView memory 2GB to 400MB; token clear 2,000ms to 10ms; product-list first load 6 to 9s down to 131ms; logged-in product page 3,054ms to 231ms.",
       "Co-owned the Next-Gen Home Screen: co-designed the Contentful-driven architecture with shared BLoC patterns across 10+ modules, carrying 38.9M sessions with no major post-release defects.",
       "Owned Shoppable UGC (Tolstoy): SDK integration and vendor rollout across 17M events and 923K users; 24% purchase conversion among first-time users, shipped one month early.",
-      "Connectivity platform: screen-aware offline handling with auto-recovery, 2 to 7s faster reconnect across AU/NZ devices.",
-      "Rich push: native iOS media notifications (images, video and GIFs) through Braze.",
-      "Engineering standards: ran BLoC and code-quality brown-bags for 10 to 12 engineers; drove review practice and tech-debt cleanup.",
+      "Connectivity and standards: replaced manual reconnect with screen-aware offline handling and auto-recovery, cutting reconnect time by 2 to 7s; ran BLoC and code-quality sessions for 10 to 12 engineers.",
     ],
   },
   {
@@ -243,9 +269,7 @@ export const experience: ExperienceEntry[] = [
     summary: "Four product surfaces on a social investing platform, plus the onboarding that introduced them.",
     points: [
       "Owned four product surfaces: Trade Feeds (50K users), Tag-Based Group Discovery (24K), In-App Rating (300K ratings) and the current-affairs feed (34K).",
-      "Maintained and supported the Leagues, Polls and Paper Trading games used by 100K+ users.",
-      "Created demo-gameplay onboarding: 63.5K interactions and a ~10% lift in new-user engagement.",
-      "Refactored Groups to BLoC, cutting load time by ~50%.",
+      "Owned activation and speed: demo-gameplay onboarding with 63.5K interactions and a ~10% lift in new-user engagement; refactored Groups to BLoC, cutting load time by ~50%.",
     ],
   },
 ];
@@ -269,25 +293,25 @@ export const capacities: Capacity[] = [
   {
     no: "01",
     name: "Inference and fine-tuning",
-    body: "A small model, fine-tuned and served on one machine: a rank-8 QLoRA adapter, six read-only store tools, both variants in about 8.5 GB, and a bounded queue with serialized inference and prefix-cache telemetry. 94.6% store-agent accuracy on a 40-prompt benchmark.",
+    body: "Fine-tune a small model and serve it on one machine: a rank-8 QLoRA adapter, six read-only tools, both variants in about 8.5 GB, serialized inference behind a bounded queue.",
     proof: "Local LLM Studio",
   },
   {
     no: "02",
     name: "Retrieval and review agents",
-    body: "I build the gather, rank and answer loop, and I can name the step that drops evidence when it fails. On Codewalk: one shared gather, one ranking call, and coverage from per-batch verdicts — an incomplete review cannot look clean.",
+    body: "The gather, rank and answer loop, with coverage from per-batch verdicts so an incomplete review cannot look clean.",
     proof: "Codewalk",
   },
   {
     no: "03",
     name: "Real-time voice",
-    body: "A cascaded pipeline over a live call: speech to text, a model with tool calls, speech back out, and barge-in so a caller can interrupt mid-sentence. Average and p95 per turn, because the tail is what the caller feels.",
+    body: "A cascaded pipeline over a live call, with barge-in and per-turn p95, because the tail is what the caller feels.",
     proof: "VoiceFlow",
   },
   {
     no: "04",
     name: "Production instinct",
-    body: "Five years shipping to real users, which is where the habits come from. I measure before optimising, assume the connection drops, and expect someone to open it on a bad network. Flutter and SwiftUI are the background, not the direction.",
+    body: "Five years shipping to real users: measure before optimising, assume the connection drops, and expect a bad network.",
     proof: "ANKO GCC · retail app, 3.74M users",
   },
 ];

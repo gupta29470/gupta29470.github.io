@@ -1,10 +1,9 @@
 import { Capacities } from "@/components/capacities";
 import { Experience } from "@/components/experience";
 import { Masthead } from "@/components/masthead";
-import { Resume } from "@/components/resume";
 import { Skills } from "@/components/skills";
 import { WorkIndex } from "@/components/work-index";
-import { experience, facts, profile, proofPoints, work } from "@/content/work";
+import { evaluationNote, experience, profile, proofPoints, work } from "@/content/work";
 
 /** A numbered section label, set the same way everywhere. */
 function SectionHead({
@@ -53,7 +52,7 @@ export default function Home() {
                   <span className="theme-only-dossier">Engineering dossier · Vol. 01 · 2026</span>
                   <span className="theme-only-specimen">Field notebook · Page 01 · 2026</span>
                 </p>
-                <p className="meta">Open to AI engineering roles</p>
+                <p className="meta">Open to applied AI work · full-time or scoped</p>
               </div>
 
               <div className="hero-title-row mt-8 lg:mt-12">
@@ -63,22 +62,20 @@ export default function Home() {
                 <p className="accent-tag">{profile.role}</p>
               </div>
 
-              <p className="hero-sub mt-4 max-w-[52ch] font-serif text-[20px] leading-[1.4] md:text-[24px]">
-                {profile.subtitle}
-              </p>
+              <div className="hero-sub mt-4 max-w-[56ch]">
+                <p className="font-serif text-[20px] leading-[1.4] md:text-[24px]">
+                  {profile.thesis}
+                </p>
+                <p className="mt-2 font-serif text-[16px] leading-snug text-ink/70 md:text-[17px]">
+                  {profile.tagline}
+                </p>
+              </div>
 
               <nav
                 aria-label="Contact and links"
                 className="hero-contact mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-cool"
               >
                 <span>India</span>
-                <span aria-hidden>·</span>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="transition-colors duration-300 hover:text-signal"
-                >
-                  {profile.email}
-                </a>
                 <span aria-hidden>·</span>
                 <a
                   href={profile.github}
@@ -99,19 +96,43 @@ export default function Home() {
                 </a>
                 <span aria-hidden>·</span>
                 <a
+                  href={profile.codewalk}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-300 hover:text-signal"
+                >
+                  Codewalk ↗
+                </a>
+              </nav>
+
+              <div className="hero-actions mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${profile.email}?subject=Applied%20AI%20engineering`}
+                  className="border border-ink bg-ink px-5 py-2.5 font-sans text-[13px] font-extrabold uppercase tracking-tight text-paper transition-colors duration-300 ease-opslag hover:bg-paper hover:text-ink"
+                >
+                  Email me ↗
+                </a>
+                <a
                   href={profile.resume}
                   target="_blank"
                   rel="noreferrer"
-                  className="transition-colors duration-300 hover:text-signal"
+                  className="border border-ink px-5 py-2.5 font-sans text-[13px] font-extrabold uppercase tracking-tight transition-colors duration-300 ease-opslag hover:bg-ink hover:text-paper"
                 >
                   Résumé ↗
                 </a>
-              </nav>
+                <a
+                  href={profile.resumePdf}
+                  download
+                  className="meta !text-ink transition-colors duration-300 hover:text-signal"
+                >
+                  PDF ↓
+                </a>
+              </div>
             </div>
 
             <ul
               aria-label="Proof points"
-              className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4"
+              className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-3 lg:mt-10"
             >
               {proofPoints.map((point) => (
                 <li key={point.label} className="metric-card">
@@ -124,23 +145,13 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="mt-10 grid grid-cols-1 gap-8 border-t border-ink pt-6 lg:grid-cols-12">
-              <p className="font-serif text-[17px] leading-[1.65] md:text-[19px] lg:col-span-7">
-                Five years building production software for other people&rsquo;s phones. I am
-                moving that into AI engineering, where I build the system around the model:
-                retrieval, review agents, local inference, and real-time voice. What carries over
-                is the production instinct that came first. Latency, failure states, and what
-                happens when it is wrong.
+            <div className="mt-10 border-t border-ink pt-6">
+              <p className="max-w-[72ch] font-serif text-[17px] leading-[1.65] md:text-[19px]">
+                Five years building production software for other people&rsquo;s phones. Now I
+                build the system around the model: retrieval, review agents, local inference, and
+                real-time voice. What carries over is the production instinct: latency, failure
+                states, and what happens when it is wrong.
               </p>
-
-              <dl className="grid grid-cols-2 gap-x-5 gap-y-4 self-start lg:col-span-4 lg:col-start-9">
-                {facts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt className="meta">{fact.label}</dt>
-                    <dd className="mt-1 font-serif text-[14px] leading-snug">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </div>
         </section>
@@ -151,8 +162,8 @@ export default function Home() {
             <SectionHead
               id="work"
               no="01"
-              title="Selected systems & benchmarks"
-              note="Three systems · open one for the dossier"
+              title="Systems"
+              note="Three case studies · open one for the detail"
             />
             <div className="mt-6">
               <WorkIndex items={work} />
@@ -160,13 +171,35 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 02 · Work experience ────────────────────────────────────────── */}
+        {/* ── 02 · Capabilities ───────────────────────────────────────────── */}
+        <section className="border-t border-ink px-4 py-12 md:px-8 md:py-16">
+          <div className="mx-auto w-full max-w-[1600px]">
+            <SectionHead
+              id="capabilities"
+              no="02"
+              title="Capabilities"
+              note="Each statement, with the work that proves it"
+            />
+            <div className="mt-4">
+              <Capacities />
+              <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-2 border-t border-ink pt-4 md:grid-cols-12">
+                <p className="meta md:col-span-3">How I evaluate</p>
+                <p className="max-w-[72ch] font-serif text-[15.5px] leading-[1.65] text-ink/85 md:col-span-9">
+                  {evaluationNote}
+                </p>
+              </div>
+              <Skills />
+            </div>
+          </div>
+        </section>
+
+        {/* ── 03 · Experience ─────────────────────────────────────────────── */}
         <section className="border-t border-ink px-4 py-12 md:px-8 md:py-16">
           <div className="mx-auto w-full max-w-[1600px]">
             <SectionHead
               id="experience"
-              no="02"
-              title="Production experience matrix"
+              no="03"
+              title="Experience"
               note="Newest first · expand a row"
             />
             <div className="mt-8">
@@ -175,36 +208,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 03 · Capabilities ───────────────────────────────────────────── */}
-        <section className="border-t border-ink px-4 py-12 md:px-8 md:py-16">
-          <div className="mx-auto w-full max-w-[1600px]">
-            <SectionHead
-              id="skills"
-              no="03"
-              title="Capabilities & what I've worked with"
-              note="Each statement, with the work that proves it"
-            />
-            <div className="mt-4">
-              <Capacities />
-              <Skills />
-            </div>
-          </div>
-        </section>
-
-        {/* ── 04 · Resume ─────────────────────────────────────────────────── */}
-        <section className="border-t border-ink px-4 py-12 md:px-8 md:py-16">
-          <div className="mx-auto w-full max-w-[1600px]">
-            <SectionHead id="resume" no="04" title="Resume" note="One page · HTML or PDF" />
-            <div className="mt-8">
-              <Resume />
-            </div>
-          </div>
-        </section>
-
         {/* ── 05 · Contact ────────────────────────────────────────────────── */}
         <section className="border-t border-ink px-4 py-12 md:px-8 md:py-20">
           <div className="mx-auto w-full max-w-[1600px]">
-            <SectionHead id="contact" no="05" title="Contact" note="One email, read by me" />
+            <SectionHead id="contact" no="04" title="Contact" note="One email, read by me" />
             <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <p className="display max-w-[24ch] text-[8vw] lg:text-[3.2vw]">

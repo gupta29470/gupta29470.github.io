@@ -4,9 +4,8 @@ import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
   { label: "Work", href: "#work" },
+  { label: "Capabilities", href: "#capabilities" },
   { label: "Experience", href: "#experience" },
-  { label: "Capabilities", href: "#skills" },
-  { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ];
 

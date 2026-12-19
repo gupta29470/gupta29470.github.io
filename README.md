@@ -171,9 +171,15 @@ public/resume/            the AI resume, served as-is
 - No copy mentions dismissed findings, by request. The feature is real (`/codewalk dismiss`,
   per-batch verdicts, `previous_findings` fed to the next run), so this is a product call about
   what to advertise, not a correction. If it goes back in, restore it in `content/work.ts` only.
-- A project sheet is Context, How it flows, Demo, Tech stack and tools. It used to carry seven
-  sections including an outcome list and a per-project colophon; that was more detail than a
-  reader wanted and it buried the two things that matter, the flow and the stack.
+- A project sheet is Context, The decision I'd defend, How it flows, Evidence, Demo, Limits,
+  Tech stack and tools. Every project carries an `outcome` (shown in the index row and under the
+  sheet title), plus a `decision`, `evidence` and `limits`. The limits are not decoration: they
+  are what makes the claims beside them credible.
+- The page order is hero → 01 Systems → 02 Capabilities → 03 Experience → 04 Contact. There is
+  no separate Resume section: the resume is a primary link in the hero, beside the email CTA.
+  The hero leads with three AI proof points; the 131 ms production result lives in Experience
+  instead. The four capabilities are each one sentence with their proof beside them, and the
+  "How I evaluate" note plus the Stack index sit under them.
 - Each project row carries a Demo chip beside the row, and the row itself is a button. The row
   opens the sheet at the cover; the chip opens the same sheet already scrolled to the video. The
   sheet is keyed on `slug` plus the target, so choosing the chip on a project whose sheet was
