@@ -33,7 +33,7 @@ export const facts: { label: string; value: string }[] = [
   { label: "Based in", value: "India" },
 ];
 
-export type PlateName = "codewalk" | "voice-flow";
+export type PlateName = "codewalk" | "local-llm-studio" | "voice-flow";
 
 export type Work = {
   no: string;
@@ -74,7 +74,7 @@ export const work: Work[] = [
       "An ecommerce support answer is only as good as the records behind it: the product, the order, the refund. Local LLM Studio runs that loop on one machine. A 4-bit Gemma 4 E4B, fine-tuned with a rank-8 QLoRA adapter on 5,000 SFT examples, calls six read-only store tools over SQLite. The UI streams the answer with its tool trace and product cards, and keeps a plain general-chat mode beside it so the adapter and the base model can be compared through the same shell.",
     flow: [
       "Ask. Store mode sends the question to the fine-tuned 4-bit Gemma 4 E4B; the general-chat mode sits beside it, and for evaluation the Base model gets the same tools as a control.",
-      "Ground. The agent calls six read-only tools — search_products, get_product, get_order, list_orders, get_customer and list_refunds — across 594 products, 800 orders and 1,182 reviews, then streams the answer with its tool trace and product cards.",
+      "Ground. The agent calls six read-only tools (search_products, get_product, get_order, list_orders, get_customer and list_refunds) across 594 products, 800 orders and 1,182 reviews, then streams the answer with its tool trace and product cards.",
       "Serve. MLX runs both variants locally in about 8.5 GB combined resident memory. Lazy loading defers the second model for a ~4.2 GB startup saving; a 26,214-token request budget, a bounded queue and serialized inference keep the server stable, with prefix-cache telemetry on top.",
       "Evaluate. A 40-prompt fresh-chat benchmark put the store agent at 94.6% (35/37) against 83.8% for the tool-enabled Base control. Runtime fixes cut failures from 8 to 2 of 37 without retraining; 10/10 integration checks and a 5-request concurrency soak passed.",
     ],
@@ -91,7 +91,7 @@ export const work: Work[] = [
       "KV-cache reuse, prefix caching and prefill/decode measurement",
       "Evaluation: 40-prompt fresh-chat benchmark, 10/10 integration checks, 5-request concurrency soak",
     ],
-    plate: null,
+    plate: "local-llm-studio",
   },
   {
     no: "02",
@@ -236,7 +236,7 @@ export type Capacity = {
 export const capacities: Capacity[] = [
   {
     no: "01",
-    name: "Local inference and fine-tuning",
+    name: "Inference and fine-tuning",
     body: "A small model, fine-tuned and served on one machine: a rank-8 QLoRA adapter, six read-only store tools, both variants in about 8.5 GB, and a bounded queue with serialized inference and prefix-cache telemetry. 94.6% store-agent accuracy on a 40-prompt benchmark.",
     proof: "Local LLM Studio",
   },

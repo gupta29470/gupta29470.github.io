@@ -93,20 +93,25 @@ Only the home page is listed; the resume files are downloads, not pages, and are
 
 ## The plates
 
-`src/components/plates.tsx` holds two SVG schematics, one per project. They are diagrams of
+`src/components/plates.tsx` holds three SVG schematics, one per project. They are diagrams of
 real system components and real data paths, not fabricated screenshots.
 
 - **Codewalk** is `codewalk-architecture.tsx`, the platform architecture drawn for the repo
   (frontend, edge, API routes, four flows, shared state). It was converted from a standalone
   HTML file so the fonts and tokens come from the site, the CSS is scoped under `.cw-arch`, and
   it renders in the document instead of in an iframe.
+- **Local LLM Studio** is `local-llm-studio-architecture.tsx`: the browser UI, the FastAPI
+  admission gate and model lock, the Base and Finetuned request paths, the six-tool agent
+  loop, the MLX inference core, the state on disk, and the training and evaluation loop.
+  Facts come from `local_llm_studio/studio`: the real modules, the six tool names and the
+  defaults in `studio_server.py` and `agent.py`.
 - **VoiceFlow** is `voiceflow-architecture.tsx`: the call path from the caller's phone through
   Twilio Media Streams into the four pipeline stages, with the barge-in path in red. The project
   ships its own `architecture.html`, but that file is a dark zinc-and-indigo Tailwind page that
   fights this site's paper register, so the system was redrawn here rather than copied. Facts
   come from that file and the repo README.
 
-Both diagrams are dense, so they get `WideFrame` and the sheet scrolls them sideways rather
+All three diagrams are dense, so they get `WideFrame` and the sheet scrolls them sideways rather
 than shrinking them to a smudge. Plates that need that frame are excluded from the hover
 preview by `hasThumbnail`: a dense drawing in a 19rem box is a grey smudge and says nothing.
 
@@ -114,7 +119,8 @@ preview by `hasThumbnail`: a dense drawing in a 19rem box is a grey smudge and s
 rendered inside that padding can only pan within the padded column, which clips the first
 characters of every left-hand label. So the sheet is a padded block, then the plate, then the
 padding resumes: the plate sits between two padded blocks rather than inside one. Each drawing
-then carries its own gutter (`width: 1304px; padding: 0 32px` on `.cw-arch-pad` / `.vf-arch-pad`)
+then carries its own gutter (`width: 1304px; padding: 0 32px` on `.cw-arch-pad` / `.lsa-arch-pad` /
+`.vf-arch-pad`)
 so the scroll runs edge to edge while the content still breathes at both ends. Measured: 1px gap
 at each edge on desktop, which is the sheet border, and 0 on mobile.
 
@@ -130,7 +136,7 @@ src/
 │   ├── masthead.tsx      sticky nav + IST clock
 │   ├── work-index.tsx    the register and the bottom sheet
 │   ├── video-embed.tsx   click-to-play demo, loaded on demand
-│   ├── plates.tsx        two schematic diagrams
+│   ├── plates.tsx        three schematic diagrams
 │   ├── experience.tsx    work experience, behind <details>
 │   ├── capacities.tsx    what I can take on, with the proof beside it
 │   └── ist-clock.tsx     client clock, filled on mount
@@ -162,7 +168,7 @@ public/resume/            the AI resume, served as-is
   swaps in `youtube-nocookie.com` with autoplay.
 - The register line is `item.summary`, written by hand. It was briefly derived by splitting
   `context` on its first full stop, which is the kind of parsing that breaks on the first edit.
-- The capabilities section is three statements, not a keyword list. An earlier version was four
+- The capabilities section is four statements, not a keyword list. An earlier version was four
   rows of comma-separated nouns, which failed for a specific reason: a list answers "what does he
   know", while the reader is asking "what would I hand him in week one". Every statement now
   carries the project that proves it, and a statement with no proof does not belong in the list.
@@ -183,4 +189,3 @@ public/resume/            the AI resume, served as-is
   `lg:hidden`).
 - No em dash appears in any rendered string. The owner reads them as machine-written. The rule
   is not enforced by a test, so it is on you.
-

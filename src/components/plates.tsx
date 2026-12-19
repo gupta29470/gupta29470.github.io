@@ -8,11 +8,12 @@
  * takes. The single red element on each plate marks the thing that made the
  * project worth building.
  *
- * Both share one drawing language: hairline rules, mono labels, 1120 wide.
+ * All three share one drawing language: hairline rules, mono labels, 1120 wide.
  */
 
 import type { PlateName } from "@/content/work";
 import { CodewalkArchitecture } from "./codewalk-architecture";
+import { LocalLlmStudioArchitecture } from "./local-llm-studio-architecture";
 import { VoiceFlowArchitecture } from "./voiceflow-architecture";
 
 /**
@@ -52,13 +53,14 @@ export const plates: Record<
   PlateName,
   React.ComponentType<{ className?: string; compact?: boolean }>
 > = {
-  // Both plates are platform architecture diagrams drawn for their own repo.
+  // All three plates are platform architecture diagrams drawn for their own repo.
   // The earlier hand-drawn schematics are in the git history.
   codewalk: CodewalkArchitecture,
+  "local-llm-studio": LocalLlmStudioArchitecture,
   "voice-flow": VoiceFlowArchitecture,
 };
 
-const WIDE: PlateName[] = ["codewalk", "voice-flow"];
+const WIDE: PlateName[] = ["codewalk", "local-llm-studio", "voice-flow"];
 
 /**
  * Whether this plate is worth showing as a hover thumbnail. A dense drawing
