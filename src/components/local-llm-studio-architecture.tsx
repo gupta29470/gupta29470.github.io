@@ -1,10 +1,16 @@
 /**
  * The Local LLM Studio architecture, drawn to match the Codewalk plate.
  *
- * The facts are the studio's own: the browser UI and its views, the FastAPI
- * request gate and model lock, the two model variants, the six read-only store
- * tools, the MLX inference stack and the state on disk. The red outline marks
- * the thing worth looking at: the streamed, tool-grounded store answer.
+ * Every label was read out of local_llm_studio: studio/web (views, variant
+ * switch, inspector), studio/serving/studio_server.py (routes, _RequestGate,
+ * model_lock, budgets), studio/inference (agent loop, cache, decode),
+ * studio/tooling.py (the six read-only tool names), data/store.db (row counts),
+ * and colab/README.md plus data/datasets/ecom-lora-v2.1 (5,000 train rows).
+ * The benchmark figures in the bottom band (94.6%, 83.8%, 8 -> 2, 10/10,
+ * 5-request soak) come from the resume, the site's source of truth for them.
+ *
+ * The red outline marks the thing worth looking at: the streamed, tool-grounded
+ * store answer.
  *
  * Everything below the title is drawing instructions and labels. If the studio
  * changes, this file changes with it.
@@ -445,7 +451,7 @@ export function LocalLlmStudioArchitecture({
           300 customers · 250 refunds · 238 categories
         </text>
         <text className="ss" x={58} y={1154}>
-          read-only queries, no writes
+          read-only queries · store-rebuild from data/sources
         </text>
 
         <rect className="sub" x={388} y={1080} width={330} height={96} />
@@ -478,16 +484,16 @@ export function LocalLlmStudioArchitecture({
 
         <rect className="sub" x={1076} y={1080} width={330} height={96} />
         <text className="st" x={1090} y={1102}>
-          data/ecom_sft.jsonl
+          data/datasets/ecom-lora-v2.1/
         </text>
         <text className="ss" x={1090} y={1122}>
-          5,000 SFT examples for QLoRA
+          train.jsonl · 5,000 training rows
         </text>
         <text className="ss" x={1090} y={1138}>
-          colab/ notebooks + MLX converter
+          validation.jsonl · 1,000 rows
         </text>
         <text className="ss" x={1090} y={1154}>
-          data/sources/ → store-rebuild
+          colab/ QLoRA notebook + MLX converter
         </text>
 
         <path className="ln" d="M 240 1192 L 240 1214" />
