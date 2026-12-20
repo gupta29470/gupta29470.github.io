@@ -174,6 +174,9 @@ public/resume/            the AI resume, served as-is
   `count-up.tsx` counts a proof point once. Both are dependency-free (`IntersectionObserver` +
   WAAPI / `requestAnimationFrame`) and both call `matchMedia('(prefers-reduced-motion: reduce)')`
   themselves. Keep new motion at that scale: no scroll-jacking, pinning, 3D or cursor effects.
+- The architecture plates draw their connector lines once when the plate enters view
+  (`plates.tsx` measures each path and animates it with WAAPI). Link to the X profile is
+  `profile.x` in `content/work.ts`.
 - Below `sm`, the desktop section links are hidden. They live in `mobile-nav.tsx`, opened from
   the masthead `Menu` button; it closes on Escape, an outside pointer and after a link is chosen.
 - The hero has one primary CTA (filled **Email me**), one bordered secondary (Résumé) and one

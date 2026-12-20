@@ -98,6 +98,15 @@ export default function Home() {
                 </a>
                 <span aria-hidden>·</span>
                 <a
+                  href={profile.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-300 hover:text-signal"
+                >
+                  X ↗
+                </a>
+                <span aria-hidden>·</span>
+                <a
                   href={profile.codewalk}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -275,6 +284,17 @@ export default function Home() {
                     gupta29470 ↗
                   </a>
                 </dd>
+                <dt className="meta pt-[3px]">X</dt>
+                <dd className="border-b border-rule pb-3 font-serif text-[15px]">
+                  <a
+                    href={profile.x}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rule-link"
+                  >
+                    @fosla98 ↗
+                  </a>
+                </dd>
               </dl>
             </div>
           </Reveal>
@@ -315,6 +335,15 @@ export default function Home() {
                   className="rule-link"
                 >
                   linkedin.com/in/aakash98gupta
+                </a>
+                <br />
+                <a
+                  href={profile.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rule-link"
+                >
+                  x.com/fosla98
                 </a>
               </address>
             </div>

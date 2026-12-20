@@ -19,9 +19,10 @@ export const profile = {
   email: "aa.1998.gupta@gmail.com",
   github: "https://github.com/gupta29470",
   linkedin: "https://www.linkedin.com/in/aakash98gupta/",
+  x: "https://x.com/fosla98",
   appStore: "https://apps.apple.com/us/app/navica-budget-trip-planner/id6759998334",
   resume: "/resume/Aakash_Gupta_Resume_AI.html",
-  /** The printable version. Regenerated from the HTML at deploy time. */
+  /** The printable version, committed beside the HTML. */
   resumePdf: "/resume/Aakash_Gupta_Resume_AI.pdf",
   codewalk: "https://www.codewalk.xyz/app",
 } as const;

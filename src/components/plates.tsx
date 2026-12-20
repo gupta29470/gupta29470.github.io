@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * Project plates.
  *
@@ -9,7 +11,12 @@
  * project worth building.
  *
  * All three share one drawing language: hairline rules, mono labels, 1120 wide.
+ * When a plate scrolls into view, its connectors draw themselves once. The
+ * self-drawing-path pattern comes from Scrolltide; it is implemented with the
+ * Web Animations API so it adds no dependency.
  */
+
+import { useEffect, useRef } from "react";
 
 import type { PlateName } from "@/content/work";
 import { CodewalkArchitecture } from "./codewalk-architecture";
@@ -82,6 +89,63 @@ export function Plate({
   variant?: "full" | "compact";
 }) {
   const Render = plates[name];
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (variant !== "full") return;
+
+    const node = root.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const paths = Array.from(node.querySelectorAll<SVGPathElement>(".ln, .lnr"));
+    if (paths.length === 0) return;
+
+    let observer: IntersectionObserver | undefined;
+    const animations: Animation[] = [];
+
+    const draw = () => {
+      paths.forEach((path, index) => {
+        const length = path.getTotalLength();
+        if (!length) return;
+        path.style.strokeDasharray = `${length}`;
+        animations.push(
+          path.animate(
+            [{ strokeDashoffset: `${length}` }, { strokeDashoffset: "0" }],
+            {
+              duration: 620,
+              delay: Math.min(index * 12, 420),
+              easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+              fill: "both",
+            },
+          ),
+        );
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer?.disconnect();
+            draw();
+          }
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      );
+      observer.observe(node);
+    } else {
+      draw();
+    }
+
+    return () => {
+      observer?.disconnect();
+      animations.forEach((animation) => animation.cancel());
+      paths.forEach((path) => {
+        path.style.strokeDasharray = "";
+      });
+    };
+  }, [name, variant]);
 
   if (variant === "compact") {
     // A preview is a signpost, not a reading surface: scale the drawing to the
@@ -93,13 +157,15 @@ export function Plate({
     );
   }
 
+  const content = (
+    <div ref={root}>
+      <Render />
+    </div>
+  );
+
   return WIDE.includes(name) ? (
-    <WideFrame>
-      <Render />
-    </WideFrame>
+    <WideFrame>{content}</WideFrame>
   ) : (
-    <Frame className={className}>
-      <Render />
-    </Frame>
+    <Frame className={className}>{content}</Frame>
   );
 }

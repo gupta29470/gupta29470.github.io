@@ -93,6 +93,9 @@ Instrument Serif (400, Specimen display only).
 - **CountUp** — `components/count-up.tsx`: the three hero metrics count once on
   first view. Final value is the server-rendered text, so no-JS and reduced-motion
   readers see the real number.
+- **Plate draw** — `plates.tsx` measures every `.ln` and `.lnr` connector when the
+  plate enters view and draws it with WAAPI (620ms, staggered). Reduced motion
+  leaves the diagram fully drawn from the start.
 - `prefers-reduced-motion: reduce` disables transitions globally, plus the two
   components check `matchMedia` themselves. No scroll-jacking, no pinning, no 3D,
   no cursor effects.

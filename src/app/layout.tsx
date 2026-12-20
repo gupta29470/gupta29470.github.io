@@ -67,6 +67,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
+    creator: "@fosla98",
     title: "Aakash Gupta | Applied AI Engineer",
     description:
       "LLM agents, retrieval, local inference and real-time voice, with five years of production engineering behind them.",
@@ -97,6 +98,7 @@ const jsonLd = {
   sameAs: [
     "https://github.com/gupta29470",
     "https://www.linkedin.com/in/aakash98gupta/",
+    "https://x.com/fosla98",
   ],
   knowsAbout: [
     "Applied AI",
