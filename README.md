@@ -77,6 +77,9 @@ Tokens live in `src/app/globals.css`; the switch is `src/components/theme-toggle
 plates read the same tokens (`--color-plate*`, `--color-ink`, `--color-signal`), so a theme
 change re-colours all three diagrams without touching their geometry.
 
+The working design rules — tokens, type, spacing, components, motion, accessibility — are in
+[`DESIGN.md`](./DESIGN.md). Read that before changing a token or adding a component.
+
 The register is still print-derived: numbered entries, context / approach / outcome, a
 colophon on every project, hairline rules and a 12-column grid. The accent is only ever used
 for the one thing that matters on a given surface: a hovered index number, an interrupted
@@ -148,7 +151,10 @@ src/
 │   └── globals.css       the two theme token sets, .display, press grain, sheet keyframes
 ├── components/
 │   ├── masthead.tsx      sticky nav + IST clock
+│   ├── mobile-nav.tsx    small-screen section menu
 │   ├── theme-toggle.tsx  visible Dossier / Specimen switch
+│   ├── reveal.tsx        one-time in-view reveal (React Bits pattern, no extra dependency)
+│   ├── count-up.tsx      proof-point count once on first view
 │   ├── work-index.tsx    the register and the bottom sheet
 │   ├── video-embed.tsx   click-to-play demo, loaded on demand
 │   ├── plates.tsx        three schematic diagrams
@@ -161,6 +167,15 @@ public/resume/            the AI resume, served as-is
 
 ## Notes for whoever works on this next
 
+- Motion is deliberately small: `reveal.tsx` lifts a section once when it enters view, and
+  `count-up.tsx` counts a proof point once. Both are dependency-free (`IntersectionObserver` +
+  WAAPI / `requestAnimationFrame`) and both call `matchMedia('(prefers-reduced-motion: reduce)')`
+  themselves. Keep new motion at that scale: no scroll-jacking, pinning, 3D or cursor effects.
+- Below `sm`, the desktop section links are hidden. They live in `mobile-nav.tsx`, opened from
+  the masthead `Menu` button; it closes on Escape, an outside pointer and after a link is chosen.
+- The hero has one primary CTA (filled **Email me**), one bordered secondary (Résumé) and one
+  text link (PDF). The contact section repeats the same hierarchy. Do not add a second filled
+  button.
 - A project opens as a **bottom sheet with vertical scroll**. An earlier version was a
   five-panel horizontal spread, which read badly on a phone and hid the fact that a project
   had more than one panel. The sheet is remounted per project (via `key`), which is what resets

@@ -1,6 +1,8 @@
 import { Capacities } from "@/components/capacities";
+import { CountUp } from "@/components/count-up";
 import { Experience } from "@/components/experience";
 import { Masthead } from "@/components/masthead";
+import { Reveal } from "@/components/reveal";
 import { Skills } from "@/components/skills";
 import { WorkIndex } from "@/components/work-index";
 import { evaluationNote, experience, profile, proofPoints, work } from "@/content/work";
@@ -136,7 +138,9 @@ export default function Home() {
             >
               {proofPoints.map((point) => (
                 <li key={point.label} className="metric-card">
-                  <p className="display text-[44px] normal-case md:text-[52px]">{point.value}</p>
+                  <p className="display text-[44px] normal-case md:text-[52px]">
+                    <CountUp value={point.value} />
+                  </p>
                   <p className="accent-tag mt-4">{point.label}</p>
                   <p className="mt-3 font-serif text-[13.5px] leading-snug text-ink/80">
                     {point.detail}
@@ -156,9 +160,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 01 · Selected work ──────────────────────────────────────────── */}
+        {/* ── 01 · Systems ──────────────────────────────────────────── */}
         <section className="relative border-t border-ink px-4 py-12 md:px-8 md:py-16">
-          <div className="mx-auto w-full max-w-[1600px]">
+          <Reveal className="mx-auto w-full max-w-[1600px]">
             <SectionHead
               id="work"
               no="01"
@@ -168,12 +172,12 @@ export default function Home() {
             <div className="mt-6">
               <WorkIndex items={work} />
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ── 02 · Capabilities ───────────────────────────────────────────── */}
         <section className="border-t border-ink px-4 py-12 md:px-8 md:py-16">
-          <div className="mx-auto w-full max-w-[1600px]">
+          <Reveal className="mx-auto w-full max-w-[1600px]">
             <SectionHead
               id="capabilities"
               no="02"
@@ -190,12 +194,12 @@ export default function Home() {
               </div>
               <Skills />
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ── 03 · Experience ─────────────────────────────────────────────── */}
         <section className="border-t border-ink px-4 py-12 md:px-8 md:py-16">
-          <div className="mx-auto w-full max-w-[1600px]">
+          <Reveal className="mx-auto w-full max-w-[1600px]">
             <SectionHead
               id="experience"
               no="03"
@@ -205,12 +209,12 @@ export default function Home() {
             <div className="mt-8">
               <Experience entries={experience} />
             </div>
-          </div>
+          </Reveal>
         </section>
 
-        {/* ── 05 · Contact ────────────────────────────────────────────────── */}
+        {/* ── 04 · Contact ────────────────────────────────────────────────── */}
         <section className="border-t border-ink px-4 py-12 md:px-8 md:py-20">
-          <div className="mx-auto w-full max-w-[1600px]">
+          <Reveal className="mx-auto w-full max-w-[1600px]">
             <SectionHead id="contact" no="04" title="Contact" note="One email, read by me" />
             <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
@@ -227,7 +231,7 @@ export default function Home() {
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a
                     href={`mailto:${profile.email}?subject=Applied%20AI%20engineering`}
-                    className="border border-ink px-6 py-3 font-sans text-[15px] font-extrabold uppercase tracking-tight transition-colors duration-300 ease-opslag hover:bg-ink hover:text-paper"
+                    className="border border-ink bg-ink px-6 py-3 font-sans text-[15px] font-extrabold uppercase tracking-tight text-paper transition-colors duration-300 ease-opslag hover:bg-paper hover:text-ink"
                   >
                     {profile.email}
                   </a>
@@ -273,7 +277,7 @@ export default function Home() {
                 </dd>
               </dl>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 

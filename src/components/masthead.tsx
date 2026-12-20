@@ -1,5 +1,6 @@
 import { profile } from "@/content/work";
 import { IstClock } from "./ist-clock";
+import { MobileNav } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
@@ -23,63 +24,59 @@ export function Masthead() {
 
         <p className="meta hidden truncate xl:block">Applied AI engineer</p>
 
-        <nav aria-label="Sections" className="ml-auto flex items-center gap-4 md:gap-6">
+        <nav aria-label="Sections" className="ml-auto hidden items-center gap-4 sm:flex md:gap-6">
           {sections.map((section) => (
             <a
               key={section.href}
               href={section.href}
-              className="meta !text-ink hidden transition-all duration-300 ease-opslag hover:px-1 hover:outline hover:outline-1 hover:outline-ink sm:inline-block"
+              className="meta !text-ink transition-all duration-300 ease-opslag hover:px-1 hover:outline hover:outline-1 hover:outline-ink"
             >
               {section.label}
             </a>
           ))}
-          {/* On a phone the useful action is the one that starts a conversation. */}
-          <a
-            href="#contact"
-            className="meta !text-ink transition-all duration-300 ease-opslag hover:px-1 hover:outline hover:outline-1 hover:outline-ink sm:hidden"
-          >
-            Contact
-          </a>
         </nav>
 
-        <span className="meta hidden lg:inline">Theme</span>
-        <ThemeToggle />
+        <div className="ml-auto flex items-center gap-2 sm:ml-0">
+          <span className="meta hidden lg:inline">Theme</span>
+          <ThemeToggle />
+          <MobileNav />
 
-        <div className="hidden items-center gap-3 xl:flex">
-          <a
-            href={profile.codewalk}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="meta !text-ink transition-colors duration-300 hover:text-signal"
-          >
-            Codewalk
-          </a>
-          <span className="meta" aria-hidden>
-            ·
-          </span>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="meta !text-ink transition-colors duration-300 hover:text-signal"
-          >
-            GitHub
-          </a>
-          <span className="meta" aria-hidden>
-            ·
-          </span>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="meta !text-ink transition-colors duration-300 hover:text-signal"
-          >
-            LinkedIn
-          </a>
-          <span className="meta" aria-hidden>
-            ·
-          </span>
-          <IstClock />
+          <div className="hidden items-center gap-3 xl:flex">
+            <a
+              href={profile.codewalk}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="meta !text-ink transition-colors duration-300 hover:text-signal"
+            >
+              Codewalk
+            </a>
+            <span className="meta" aria-hidden>
+              ·
+            </span>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="meta !text-ink transition-colors duration-300 hover:text-signal"
+            >
+              GitHub
+            </a>
+            <span className="meta" aria-hidden>
+              ·
+            </span>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="meta !text-ink transition-colors duration-300 hover:text-signal"
+            >
+              LinkedIn
+            </a>
+            <span className="meta" aria-hidden>
+              ·
+            </span>
+            <IstClock />
+          </div>
         </div>
       </div>
     </header>
