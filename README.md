@@ -107,7 +107,8 @@ copy of their own.
 ## Crawlers
 
 `src/app/sitemap.ts` and `src/app/robots.ts` generate `sitemap.xml` and `robots.txt` at build time.
-Only the home page is listed; the resume files are downloads, not pages, and are deliberately absent.
+The home page and the three `/systems/<slug>/` case-study pages are listed; the resume files are
+downloads, not pages, and are deliberately absent.
 `lastModified` is the build time, which for a static export is the honest answer.
 
 ## The plates
@@ -151,6 +152,7 @@ src/
 ├── app/
 │   ├── layout.tsx        fonts, metadata, JSON-LD, pre-paint theme script
 │   ├── page.tsx          all sections, in order
+│   ├── systems/[slug]/   static case-study pages (generateStaticParams)
 │   └── globals.css       the two theme token sets, .display, press grain, sheet keyframes
 ├── components/
 │   ├── masthead.tsx      sticky nav + IST clock
@@ -158,6 +160,8 @@ src/
 │   ├── theme-toggle.tsx  visible Dossier / Specimen switch
 │   ├── reveal.tsx        one-time in-view reveal (React Bits pattern, no extra dependency)
 │   ├── count-up.tsx      proof-point count once on first view
+│   ├── case-study.tsx    shared case-study body (sheet + page)
+│   ├── site-footer.tsx   shared footer
 │   ├── work-index.tsx    the register and the bottom sheet
 │   ├── video-embed.tsx   click-to-play demo, loaded on demand
 │   ├── plates.tsx        three schematic diagrams
@@ -166,10 +170,15 @@ src/
 │   └── ist-clock.tsx     client clock, filled on mount
 └── content/work.ts       every word and figure on the site
 public/resume/            the AI resume, served as-is
+public/og/                home + per-project 1200x630 OG cards
 ```
 
 ## Notes for whoever works on this next
 
+- Each project has a canonical static page at `/systems/<slug>/`, generated from `work.ts`
+  with `generateStaticParams()`. The bottom sheet is the quick view; both it and the page
+  render `CaseStudyContent`, so the copy lives in one place. Each page has its own title,
+  description, canonical URL and OG image; the home index row links to it with `Case study ↗`.
 - Motion is deliberately small: `reveal.tsx` lifts a section once when it enters view, and
   `count-up.tsx` counts a proof point once. Both are dependency-free (`IntersectionObserver` +
   WAAPI / `requestAnimationFrame`) and both call `matchMedia('(prefers-reduced-motion: reduce)')`

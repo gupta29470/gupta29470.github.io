@@ -1,6 +1,6 @@
 # DESIGN.md — Aakash Gupta portfolio
 
-A one-page engineering dossier. The reader is a recruiter, a founder, or a technical
+A dossier: one home page and three case-study pages. The reader is a recruiter, a founder, or a technical
 peer; the page has to answer "can this person do the work?" before it answers
 "what is this person like?".
 
@@ -8,6 +8,11 @@ Structure: **Hero → 01 Systems → 02 Capabilities → 03 Experience → 04 Co
 The hero leads with a thesis and three AI proof points. Project sheets carry the
 same order every time: outcome, context, the decision, the flow, evidence, demo,
 limits, stack.
+
+Routes: `/` and `/systems/<slug>/` for each of the three systems (static export,
+`generateStaticParams`). The home bottom sheet is the quick view; the case-study
+page is the canonical, shareable URL with its own metadata and `public/og/<slug>.png`
+card. Both render the same `CaseStudyContent`.
 
 ## Two themes, one layout
 

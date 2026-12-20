@@ -64,13 +64,22 @@ export const metadata: Metadata = {
     title: "Aakash Gupta | Applied AI Engineer",
     description:
       "LLM agents, retrieval, local inference and real-time voice, with five years of production engineering behind them.",
+    images: [
+      {
+        url: "/og/home.png",
+        width: 1200,
+        height: 630,
+        alt: "Aakash Gupta: I build LLM systems and measure whether they actually work.",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     creator: "@fosla98",
     title: "Aakash Gupta | Applied AI Engineer",
     description:
       "LLM agents, retrieval, local inference and real-time voice, with five years of production engineering behind them.",
+    images: ["/og/home.png"],
   },
   robots: {
     index: true,

@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Work } from "@/content/work";
+import { CaseStudyContent } from "./case-study";
 import { Plate, hasThumbnail } from "./plates";
-import { VideoEmbed } from "./video-embed";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    The register row. It has to look like something that opens, because an
@@ -38,6 +38,7 @@ function IndexRow({
         tabIndex={0}
         onClick={() => onOpen(index, "top")}
         onKeyDown={(event) => {
+          if (event.target !== event.currentTarget) return;
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             onOpen(index, "top");
@@ -84,6 +85,15 @@ function IndexRow({
             </button>
           ) : null}
 
+          <a
+            href={`/systems/${item.slug}/`}
+            onClick={(event) => event.stopPropagation()}
+            aria-label={`Open the ${item.title} case study`}
+            className="meta shrink-0 !text-ink underline decoration-rule underline-offset-4 transition-colors duration-300 hover:text-signal hover:decoration-ink"
+          >
+            Case study ↗
+          </a>
+
           <span className="meta w-full text-brand">{item.outcome}</span>
         </span>
 
@@ -101,46 +111,6 @@ function IndexRow({
 /* ─────────────────────────────────────────────────────────────────────────────
    The bottom sheet. Vertical scroll, one project at a time.
    ──────────────────────────────────────────────────────────────────────────── */
-
-function MetaRow({ term, detail, href }: { term: string; detail: string; href?: string }) {
-  return (
-    <div className="grid grid-cols-[7rem_1fr] gap-x-4 border-t border-rule py-3">
-      <dt className="meta pt-[2px]">{term}</dt>
-      <dd className="min-w-0 font-serif text-[15px] leading-snug">
-        {href ? (
-          <a href={href} target="_blank" rel="noopener noreferrer" className="rule-link">
-            {detail} ↗
-          </a>
-        ) : (
-          detail
-        )}
-      </dd>
-    </div>
-  );
-}
-
-function Section({
-  title,
-  note,
-  id,
-  children,
-}: {
-  title: string;
-  note?: string;
-  /** Set when something scrolls to this section by name. */
-  id?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="border-t border-ink py-8">
-      <div className="mb-5 flex items-baseline justify-between gap-4">
-        <h4 className="meta !text-ink">{title}</h4>
-        {note ? <p className="meta hidden text-right sm:block">{note}</p> : null}
-      </div>
-      {children}
-    </section>
-  );
-}
 
 function WorkSheet({
   items,
@@ -255,152 +225,32 @@ function WorkSheet({
         </div>
 
         <div ref={body} onScroll={onScroll} className="flex-1 overflow-y-auto">
+          <CaseStudyContent item={item} titleAs="h3" />
+
           <div className="px-4 md:px-8">
-          {/* Cover. The title and byline sit in a narrow column and the plate
-              gets the full sheet width: a wide architecture diagram squeezed into
-              a third of the sheet is a picture of a diagram, not a diagram. */}
-          <div className="border-t border-ink py-8">
-            <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <p className="meta mb-3">{item.kind}</p>
-                <h3 className="display text-brand text-[13vw] md:text-[4.2rem]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 max-w-[42ch] font-serif text-[17px] leading-snug text-ink/80">
-                  {item.outcome}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2">
-                  {item.focus.map((tag) => (
-                    <li
-                      key={tag}
-                      className="meta border border-rule px-2 py-1 !text-ink"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink py-8">
+              <button type="button" onClick={() => onNavigate(next)} className="group text-left">
+                <span className="meta mb-2 block">Read next</span>
+                <span className="block font-sans text-[30px] font-black uppercase leading-none tracking-[-0.02em] transition-transform duration-500 ease-opslag group-hover:translate-x-2">
+                  {items[next].title}
+                </span>
+              </button>
+              <div className="ml-auto flex items-center gap-5 self-end">
+                <a
+                  href={`/systems/${item.slug}/`}
+                  className="meta !text-ink leading-none transition-colors duration-300 hover:text-signal"
+                >
+                  Full case study ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="meta !text-ink leading-none transition-all duration-300 hover:px-1 hover:outline hover:outline-1 hover:outline-ink"
+                >
+                  Close
+                </button>
               </div>
-
-              <dl className="self-end lg:col-span-6 lg:col-start-7">
-                <MetaRow term="Year" detail={item.year} />
-                {item.product ? (
-                  <MetaRow term="Product" detail="codewalk.xyz/app" href={item.product} />
-                ) : null}
-                {item.repo ? (
-                  <MetaRow term="Code" detail="github.com/gupta29470" href={item.repo} />
-                ) : null}
-              </dl>
             </div>
-          </div>
-          </div>
-
-          {/* The plate sits outside the sheet's padded block, so the pan surface
-              runs the full width of the sheet and no label is clipped by the
-              gutter. The caption gets its own padded line. */}
-          {item.plate ? (
-            <div className="bg-paper-deep py-4">
-              <Plate name={item.plate} />
-            </div>
-          ) : null}
-
-          <div className="px-4 md:px-8">
-          {item.plate ? (
-            <p className="meta pt-3">
-              Drawn to show how the system works, not a screenshot. Drag the diagram sideways
-              to read it.
-            </p>
-          ) : null}
-
-          <Section title="Context">
-            <p className="max-w-[64ch] font-serif text-[18px] leading-[1.6] md:text-[20px]">
-              {item.context}
-            </p>
-          </Section>
-
-          <Section title="The decision I'd defend">
-            <p className="max-w-[64ch] font-serif text-[18px] leading-[1.6] md:text-[20px]">
-              {item.decision}
-            </p>
-          </Section>
-
-          <Section title="How it flows" note={`${item.flow.length} steps`}>
-            <ol>
-              {item.flow.map((step, i) => (
-                <li
-                  key={step}
-                  className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-rule py-5 first:border-t-0 first:pt-0"
-                >
-                  <span className="meta pt-[5px] text-cool">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="min-w-0 max-w-[68ch] font-serif text-[16px] leading-[1.7] text-ink/90">
-                    {step}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </Section>
-
-          <Section title="Evidence">
-            <p className="max-w-[64ch] font-serif text-[18px] leading-[1.6] md:text-[20px]">
-              {item.evidence}
-            </p>
-          </Section>
-
-          {item.youtube ? (
-            <Section title="Demo" id="demo">
-              <VideoEmbed
-                youtube={item.youtube}
-                title={item.youtubeCredit ?? `${item.title} demo`}
-              />
-            </Section>
-          ) : null}
-
-          <Section title="Limits">
-            <ul className="max-w-[68ch]">
-              {item.limits.map((line) => (
-                <li
-                  key={line}
-                  className="grid grid-cols-[1.5rem_1fr] gap-x-3 border-t border-rule py-3"
-                >
-                  <span className="meta pt-[3px] text-cool" aria-hidden>
-                    ·
-                  </span>
-                  <span className="min-w-0 font-serif text-[15.5px] leading-[1.6]">{line}</span>
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          <Section title="Tech stack and tools">
-            <ul className="max-w-[68ch]">
-              {item.tech.map((line) => (
-                <li
-                  key={line}
-                  className="grid grid-cols-[1.5rem_1fr] gap-x-3 border-t border-rule py-3"
-                >
-                  <span className="meta pt-[3px] text-signal" aria-hidden>
-                    ▸
-                  </span>
-                  <span className="min-w-0 font-serif text-[15.5px] leading-[1.6]">{line}</span>
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink py-8">
-            <button type="button" onClick={() => onNavigate(next)} className="group text-left">
-              <span className="meta mb-2 block">Read next</span>
-              <span className="block font-sans text-[30px] font-black uppercase leading-none tracking-[-0.02em] transition-transform duration-500 ease-opslag group-hover:translate-x-2">
-                {items[next].title}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="meta ml-auto self-end !text-ink transition-colors duration-300 hover:text-signal"
-            >
-              Close
-            </button>
-          </div>
           </div>
         </div>
       </div>
@@ -456,7 +306,7 @@ export function WorkIndex({ items }: { items: Work[] }) {
         ) : null,
       )}
 
-      <p className="meta mt-5">Select a project to open it. It reads top to bottom.</p>
+      <p className="meta mt-5">Select a system for the quick view, or open its case study page.</p>
 
       {open !== null ? (
         <WorkSheet

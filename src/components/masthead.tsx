@@ -1,26 +1,28 @@
+import Link from "next/link";
+
 import { profile } from "@/content/work";
 import { IstClock } from "./ist-clock";
 import { MobileNav } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
-  { label: "Work", href: "#work" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Capabilities", href: "/#capabilities" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Masthead() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink bg-paper">
       <div className="mx-auto flex min-h-11 w-full max-w-[1600px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1 md:px-8">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="shrink-0 text-[15px] font-extrabold uppercase leading-none tracking-tight"
         >
           {profile.name}
           <span className="text-signal">.</span>
-        </a>
+        </Link>
 
         <p className="meta hidden truncate xl:block">Applied AI engineer</p>
 
