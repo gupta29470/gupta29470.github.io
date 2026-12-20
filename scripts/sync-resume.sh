@@ -3,10 +3,8 @@
 #
 #   ./scripts/sync-resume.sh
 #
-# The published copy is the one CI generates, so this pulls those exact bytes
-# rather than copying whatever happens to be in public/resume locally. That
-# matters: a local build on macOS embeds SF Pro Text, while CI falls back to
-# Liberation Sans and DejaVu Sans. Same layout, different byte stream.
+# The published copy is the committed copy in public/resume, served by GitHub
+# Pages. This pulls those exact bytes back over the local Professional folder.
 #
 # Writes only the two resume files and reports what it wrote.
 

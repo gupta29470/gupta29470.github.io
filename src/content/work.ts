@@ -121,10 +121,8 @@ export const work: Work[] = [
       "Ground. The agent calls six read-only tools (search_products, get_product, get_order, list_orders, get_customer and list_refunds) across 594 products, 800 orders and 1,182 reviews, then streams the answer with its tool trace and product cards.",
       "Serve. MLX runs both variants locally in about 8.5 GB combined resident memory. Lazy loading defers the second model for a ~4.2 GB startup saving; a 26,214-token request budget, a bounded queue and serialized inference keep the server stable, with prefix-cache telemetry on top.",
     ],
-    // Placeholder: there is no Local LLM Studio walkthrough recorded yet, so
-    // this points at Codewalk's video for now.
-    youtube: "WANW43ciXhY",
-    youtubeCredit: "Codewalk walkthrough (placeholder)",
+    youtube: "tyoU6eLFwsM",
+    youtubeCredit: "Local LLM Studio walkthrough",
     tech: [
       "Python, FastAPI, MLX, PyTorch, PEFT/LoRA, SQLite",
       "Model: 4-bit Gemma 4 E4B, rank-8 QLoRA adapter fine-tuned on 5,000 SFT examples",

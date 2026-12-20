@@ -6,8 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint",
-    "prebuild": "./scripts/html-to-pdf.sh public/resume/Aakash_Gupta_Resume_AI.html || true",
-    "predev": "./scripts/html-to-pdf.sh public/resume/Aakash_Gupta_Resume_AI.html || true",
+    "resume:pdf": "./scripts/html-to-pdf.sh public/resume/Aakash_Gupta_Resume_AI.html",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },

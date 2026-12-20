@@ -12,21 +12,24 @@ npm run typecheck
 npm run lint
 ```
 
-## The resume PDF
+## The resume
 
-`public/resume/Aakash_Gupta_Resume_AI.pdf` is **generated**, not committed: Chrome stamps generation
-metadata into a PDF, so the bytes differ on every run and git would report the file modified after
-each deploy.
+Both resume files are committed in `public/resume/`:
 
-- Locally: `npm run dev` and `npm run build` both run `scripts/html-to-pdf.sh` first via the
-  `predev` / `prebuild` hooks.
-- In CI: the deploy workflow installs a shell-only headless browser and runs the same script.
-- Manually: `./scripts/html-to-pdf.sh public/resume/Aakash_Gupta_Resume_AI.html`
+- `Aakash_Gupta_Resume_AI.html` — the source
+- `Aakash_Gupta_Resume_AI.pdf` — the locally rendered A4 upload
 
-The runner has no SF Pro Text, so its PDF falls back to Liberation Sans and DejaVu Sans. Same single
-A4 page, and visually the same: the resume asks for system sans faces, so the Mac build embeds SF
-Pro Text and the runner embeds Liberation Sans, both sans, both with the same metrics. The runner's
-output is treated as canonical, because that is the file a visitor actually downloads.
+The local copies in `~/Downloads/Professional/resume/` are the source of truth for an upload: copy
+both into `public/resume/` and deploy. GitHub Pages serves them at
+`https://gupta29470.github.io/resume/Aakash_Gupta_Resume_AI.{html,pdf}` — byte-for-byte what was
+committed. The deploy workflow no longer regenerates the PDF in CI; the uploaded local PDF is
+canonical.
+
+If the HTML changes, rebuild the PDF locally and commit both files together:
+
+```bash
+npm run resume:pdf      # scripts/html-to-pdf.sh public/resume/Aakash_Gupta_Resume_AI.html
+```
 
 To bring the published copy into the local `~/Downloads/Professional/resume` folder:
 
